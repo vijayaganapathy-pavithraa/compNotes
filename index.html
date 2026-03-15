@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>G3 Computing — Complete Study Notes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f5f4f0;--bg3:#eeecea;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
+  --text:#1a1a18;--text2:#5a5a56;--text3:#8a8a84;
+  --purple:#7F77DD;--teal:#1D9E75;--blue:#378ADD;--coral:#D85A30;--amber:#BA7517;--green:#639922;
+  --sidebar:225px;
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#1c1c1a;--bg2:#252522;--bg3:#2e2e2b;--border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);--text:#e8e6de;--text2:#a8a69e;--text3:#6a6a64;}
+}
+body{font-family:'Georgia',serif;background:var(--bg3);display:flex;min-height:100vh;font-size:14px;color:var(--text)}
+/* SIDEBAR */
+.sidebar{width:var(--sidebar);min-width:var(--sidebar);background:var(--bg);border-right:0.5px solid var(--border2);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:100}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+.sidebar-title{font-family:'Courier New',monospace;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;padding:1rem 1rem 0.75rem;border-bottom:0.5px solid var(--border);position:sticky;top:0;background:var(--bg);z-index:1}
+.ch-group{margin-bottom:2px}
+.ch-header{font-size:11.5px;font-weight:700;color:var(--text);padding:0.4rem 0.8rem;cursor:pointer;display:flex;align-items:center;gap:6px;border-radius:4px;margin:2px 4px;user-select:none}
+.ch-header:hover{background:var(--bg2)}
+.ch-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.ch-dot-toggle{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0;margin-left:auto;transition:background 0.2s}
+.ch-group.open .ch-dot-toggle{background:var(--purple)}
+.ch-items{overflow:hidden;max-height:0;transition:max-height 0.3s ease}
+.ch-group.open .ch-items{max-height:600px}
+.nav-item{display:block;font-size:12px;font-family:'Courier New',monospace;color:var(--text2);padding:0.28rem 0.8rem 0.28rem 1.6rem;cursor:pointer;border-left:2px solid transparent;transition:all 0.12s;line-height:1.4;text-decoration:none}
+.nav-item:hover{color:var(--text);background:var(--bg2)}
+.nav-item.active{color:var(--text);border-left-color:var(--purple);background:var(--bg2);font-weight:700}
+/* MAIN */
+.main{margin-left:var(--sidebar);flex:1;overflow-y:auto;height:100vh}
+.chapter{display:none}
+.chapter.active{display:block}
+.section{padding:2.5rem 2.5rem 2.5rem;max-width:860px;border-bottom:1px solid var(--border2)}
+.section:last-child{border-bottom:none;padding-bottom:8rem}
+.page-title{font-size:26px;font-weight:normal;letter-spacing:-0.02em;color:var(--text);margin-bottom:0.2rem}
+.page-sub{font-size:12px;color:var(--text3);margin-bottom:2rem;font-style:italic;font-family:'Courier New',monospace}
+.sec-label{font-family:'Courier New',monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--text3);margin:2rem 0 0.7rem;padding-bottom:0.35rem;border-bottom:0.5px solid var(--border)}
+/* CARDS */
+.card{background:var(--bg);border:0.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.65rem}
+.card-title{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:0.4rem}
+.card-body{font-size:12.5px;color:var(--text2);line-height:1.75}
+/* DEF BOXES */
+.def{background:var(--bg2);border-left:3px solid var(--purple);border-radius:0 8px 8px 0;padding:0.55rem 0.85rem;margin:0.35rem 0 0.5rem;font-size:12px;color:var(--text2);line-height:1.65}
+.def-lbl{font-family:'Courier New',monospace;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple);margin-bottom:2px}
+.def.teal{border-color:var(--teal)}.def.teal .def-lbl{color:var(--teal)}
+.def.blue{border-color:var(--blue)}.def.blue .def-lbl{color:var(--blue)}
+.def.coral{border-color:var(--coral)}.def.coral .def-lbl{color:var(--coral)}
+.def.amber{border-color:var(--amber)}.def.amber .def-lbl{color:var(--amber)}
+.def.green{border-color:var(--green)}.def.green .def-lbl{color:var(--green)}
+/* KEY TERM GRID */
+.kt-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;margin-bottom:0.7rem}
+.kt{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:0.65rem 0.85rem}
+.kt-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px}
+.kt-def{font-size:11.5px;color:var(--text2);line-height:1.6;font-style:italic}
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:0.5rem}
+th{font-family:'Courier New',monospace;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);padding:6px 8px;border-bottom:0.5px solid var(--border2);text-align:left}
+td{padding:7px 8px;border-bottom:0.5px solid var(--border);color:var(--text);vertical-align:top}
+tr:last-child td{border-bottom:none}
+/* TAGS */
+.tag{display:inline-block;font-family:'Courier New',monospace;font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;margin:0 3px 4px 0;text-transform:uppercase;letter-spacing:0.04em}
+.t-purple{background:#EEEDFE;color:#3C3489}.t-teal{background:#E1F5EE;color:#085041}
+.t-blue{background:#E6F1FB;color:#0C447C}.t-green{background:#EAF3DE;color:#27500A}
+.t-amber{background:#FAEEDA;color:#633806}.t-red{background:#FCEBEB;color:#791F1F}
+.t-coral{background:#FAECE7;color:#712B13}
+@media(prefers-color-scheme:dark){
+  .t-purple{background:#3C3489;color:#afa9ec}.t-teal{background:#085041;color:#9fe1cb}
+  .t-blue{background:#0C447C;color:#b5d4f4}.t-green{background:#27500A;color:#c0dd97}
+  .t-amber{background:#633806;color:#fac775}.t-red{background:#791F1F;color:#f7c1c1}
+  .t-coral{background:#712B13;color:#f5c4b3}
+}
+/* ALERT */
+.alert{border-left:3px solid var(--amber);background:#faf3e6;border-radius:0 8px 8px 0;padding:0.7rem 1rem;font-size:12px;color:#633806;line-height:1.65;margin-top:0.5rem}
+@media(prefers-color-scheme:dark){.alert{background:#2a2010;color:#fac775}}
+/* MISC */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem}
+.yes{color:#3b6d11;font-weight:700}.no{color:#a32d2d;font-weight:700}.par{color:#854f0b;font-weight:700}
+.eff-h{color:#27500A;font-weight:700}.eff-s{color:#633806;font-weight:700}.eff-n{color:#791F1F;font-weight:700}
+ul{padding-left:1.2rem}
+li{font-size:12.5px;color:var(--text2);line-height:1.75}
+code{font-family:'Courier New',monospace;font-size:11px;background:var(--bg2);padding:1px 5px;border-radius:3px}
+pre{background:var(--bg2);border-radius:8px;padding:0.75rem 1rem;font-family:'Courier New',monospace;font-size:12px;color:var(--text2);overflow-x:auto;white-space:pre-wrap;word-break:break-word;line-height:1.6;margin-top:0.4rem}
+.fn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.55rem}
+.fn-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:8px;padding:0.65rem 0.9rem}
+.fn-name{font-family:'Courier New',monospace;font-size:11px;font-weight:700;color:var(--purple);margin-bottom:4px;word-break:break-all}
+.fn-desc{font-size:11.5px;color:var(--text2);line-height:1.55}
+.fn-ex{font-family:'Courier New',monospace;font-size:10px;color:var(--text3);margin-top:3px}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sidebar-title">G3 Computing</div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch01')"><div class="ch-dot" style="background:#D85A30"></div>Ch 1 · Computer Architecture<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p01a">1.1 CPU &amp; Main Memory</a>
+      <a class="nav-item" href="#p01b">1.2 Secondary Storage</a>
+      <a class="nav-item" href="#p01c">1.3 Buses &amp; Interfaces</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch02')"><div class="ch-dot" style="background:#BA7517"></div>Ch 2 · Data Representation<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p02a">2.1 Number Systems</a>
+      <a class="nav-item" href="#p02b">2.2 Two's Complement</a>
+      <a class="nav-item" href="#p02c">2.3 Characters &amp; Encoding</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch03')"><div class="ch-dot" style="background:#639922"></div>Ch 3 · Logic Gates<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p03a">3.1 Gate Types &amp; Truth Tables</a>
+      <a class="nav-item" href="#p03b">3.2 Boolean Algebra</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch04')"><div class="ch-dot" style="background:#D4537E"></div>Ch 4 · Programming<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p04a">4.1 User Input &amp; Strings</a>
+      <a class="nav-item" href="#p04b">4.2 Conditionals &amp; Loops</a>
+      <a class="nav-item" href="#p04c">4.3 Lists, Dicts &amp; Sorting</a>
+      <a class="nav-item" href="#p04d">4.4 Functions &amp; Files</a>
+      <a class="nav-item" href="#p04e">4.5 Algorithms &amp; Random</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch05')"><div class="ch-dot" style="background:#1D9E75"></div>Ch 5 · Input Validation<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p05a">5.1 Validation Types</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch06')"><div class="ch-dot" style="background:#0F6E56"></div>Ch 6 · Testing &amp; Debugging<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p06a">6.1 Error Types &amp; Test Cases</a>
+      <a class="nav-item" href="#p06b">6.2 Debugging Techniques</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch08')"><div class="ch-dot" style="background:#378ADD"></div>Ch 8 · Software Engineering<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p08a">8.1 Waterfall Model</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch09')"><div class="ch-dot" style="background:#185FA5"></div>Ch 9 · Spreadsheets<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p09a">9.1 Key Terms</a>
+      <a class="nav-item" href="#p09b">9.2 Date &amp; Text Functions</a>
+      <a class="nav-item" href="#p09c">9.3 Logical Functions</a>
+      <a class="nav-item" href="#p09d">9.4 Lookup Functions</a>
+      <a class="nav-item" href="#p09e">9.5 Math Functions</a>
+      <a class="nav-item" href="#p09f">9.6 Statistical Functions</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch10')"><div class="ch-dot" style="background:#7F77DD"></div>Ch 10 · Networking<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p10a">10.1 Intro to Networks</a>
+      <a class="nav-item" href="#p10b">10.2 Wired &amp; Wireless</a>
+      <a class="nav-item" href="#p10c">10.3 LAN, WAN &amp; Topologies</a>
+      <a class="nav-item" href="#p10d">10.4 Client-Server &amp; P2P</a>
+      <a class="nav-item" href="#p10e">10.5 Protocols &amp; Error Detection</a>
+      <a class="nav-item" href="#p10f">10.6 Home Networks &amp; Hardware</a>
+      <a class="nav-item" href="#p10g">10.7 MAC, IPv4 &amp; IPv6</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch11')"><div class="ch-dot" style="background:#534AB7"></div>Ch 11 · Security &amp; Privacy<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p11a">11.1 Defining Security &amp; Privacy</a>
+      <a class="nav-item" href="#p11b">11.2 Threats</a>
+      <a class="nav-item" href="#p11c">11.3 Defences</a>
+      <a class="nav-item" href="#p11d">11.4 Analysis</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch12')"><div class="ch-dot" style="background:#D4537E"></div>Ch 12 · Intellectual Property<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p12a">12.1 Introduction to IP</a>
+      <a class="nav-item" href="#p12b">12.2 Copyright &amp; Licenses</a>
+      <a class="nav-item" href="#p12c">12.3 Software Licenses</a>
+      <a class="nav-item" href="#p12d">12.4 Software Piracy</a>
+      <a class="nav-item" href="#p12e">12.5 Infringement &amp; Plagiarism</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch13')"><div class="ch-dot" style="background:#1D9E75"></div>Ch 13 · Impact of Computing<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p13a">13.1.1 Communications</a>
+      <a class="nav-item" href="#p13b">13.1.2 Education</a>
+      <a class="nav-item" href="#p13c">13.1.3 Transportation</a>
+      <a class="nav-item" href="#p13d">13.1.4 Retail</a>
+      <a class="nav-item" href="#p13e">13.2 Falsehoods &amp; POFMA</a>
+    </div>
+  </div>
+
+  <div class="ch-group">
+    <div class="ch-header" onclick="showCh(this,'ch14')"><div class="ch-dot" style="background:#D85A30"></div>Ch 14 · Emerging Technologies<span class="ch-dot-toggle"></span></div>
+    <div class="ch-items">
+      <a class="nav-item" href="#p14a">14.1 Artificial Intelligence</a>
+      <a class="nav-item" href="#p14b">14.2 Machine Learning</a>
+      <a class="nav-item" href="#p14c">14.3 Blockchain &amp; Quantum</a>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ===== CH 1 ===== -->
+<div class="chapter" id="ch01">
+<div class="section" id="p01a">
+  <div class="page-title">CPU &amp; Main Memory</div>
+  <div class="page-sub">Chapter 1 · Computer Architecture · 1.1</div>
+  <div class="sec-label">Units of Data</div>
+  <div class="card"><table>
+    <tr><th>Powers of 1000</th><th>Bytes</th><th>Powers of 1024</th><th>Bytes</th></tr>
+    <tr><td>1 kilobyte (kB)</td><td>1000</td><td>1 kibibyte (KiB)</td><td>1024</td></tr>
+    <tr><td>1 megabyte (MB)</td><td>1000²</td><td>1 mebibyte (MiB)</td><td>1024²</td></tr>
+    <tr><td>1 gigabyte (GB)</td><td>1000³</td><td>1 gibibyte (GiB)</td><td>1024³</td></tr>
+    <tr><td>1 terabyte (TB)</td><td>1000⁴</td><td>1 tebibyte (TiB)</td><td>1024⁴</td></tr>
+    <tr><td>1 petabyte (PB)</td><td>1000⁵</td><td>1 pebibyte (PiB)</td><td>1024⁵</td></tr>
+  </table></div>
+  <div class="sec-label">CPU Components</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">CPU (Central Processing Unit)</div><div class="kt-def">Processes data and follows instructions. 1 MHz = 1 million instructions/s. Larger number and unit = faster processor.</div></div>
+    <div class="kt"><div class="kt-name">ALU (Arithmetic Logic Unit)</div><div class="kt-def">Processes data by performing basic mathematical calculations and transforming data.</div></div>
+    <div class="kt"><div class="kt-name">Control Unit (CU)</div><div class="kt-def">Follows and executes instructions and decides when data should be stored.</div></div>
+    <div class="kt"><div class="kt-name">Processor registers</div><div class="kt-def">Small, temporary/volatile data storage spaces inside the CPU used during processing.</div></div>
+    <div class="kt"><div class="kt-name">Multi-core processor</div><div class="kt-def">Multiple processing units inside a single package — handles more tasks simultaneously.</div></div>
+    <div class="kt"><div class="kt-name">GPU (Graphics Processing Unit)</div><div class="kt-def">More efficient than CPU at calculations needed to produce images.</div></div>
+  </div>
+  <div class="sec-label">Main Memory</div>
+  <div class="row2">
+    <div class="card"><div class="card-title">RAM (Random Access Memory)</div><div class="def teal"><div class="def-lbl">Definition</div>Temporary main memory. Most forms are removable cards — can be upgraded easily.</div><div class="card-body">Volatile — lost when power is interrupted. Stores data and instructions currently in use by the processor.</div></div>
+    <div class="card"><div class="card-title">ROM (Read Only Memory)</div><div class="def teal"><div class="def-lbl">Definition</div>Stores data and instructions that rarely need to change. Cannot easily be changed.</div><div class="card-body">Non-volatile — retained when power is off. Stores critical boot instructions before data can be loaded into RAM.</div></div>
+  </div>
+</div>
+<div class="section" id="p01b">
+  <div class="page-title">Secondary Storage</div>
+  <div class="page-sub">Chapter 1 · Computer Architecture · 1.2</div>
+  <div class="card"><div class="card-body">Secondary storage stores large amounts of data that will <strong>not be lost</strong> when power is interrupted. Non-volatile, cheaper and slower than RAM. Processor cannot access it directly.</div></div>
+  <div class="sec-label">Three Types</div>
+  <div class="card"><table>
+    <tr><th>Type</th><th>Example</th><th>How stored</th><th>Vulnerable to</th><th>Resistant to</th><th>Capacity</th><th>Cost/GB</th><th>Speed</th></tr>
+    <tr><td><strong>Magnetic</strong></td><td>Hard disk</td><td>Magnetic material; read/written by magnetic head</td><td>Magnetic fields, heat, impact, deterioration</td><td>—</td><td>Up to TB</td><td class="yes">Lowest</td><td>Medium</td></tr>
+    <tr><td><strong>Optical</strong></td><td>DVD</td><td>Small pits; read/written by laser</td><td>Scratches, deterioration</td><td>Heat, impact</td><td>Up to GB</td><td>Medium</td><td>Slow</td></tr>
+    <tr><td><strong>Solid State</strong></td><td>SD card, SSD</td><td>Electronic circuits; no moving parts</td><td>—</td><td>Impact, temp change</td><td>Up to TB</td><td class="no">Highest</td><td class="yes">Fastest</td></tr>
+  </table></div>
+  <div class="alert"><strong>Exam tip:</strong> Solid state = most durable (no moving parts). Magnetic = lowest cost/GB. Optical = portable, resistant to heat/impact but vulnerable to scratches.</div>
+</div>
+<div class="section" id="p01c">
+  <div class="page-title">Buses &amp; Interfaces</div>
+  <div class="page-sub">Chapter 1 · Computer Architecture · 1.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Data Bus</div><div class="kt-def">Transports data between memory and processor. Bi-directional. Transfers any form of data.</div></div>
+    <div class="kt"><div class="kt-name">Address Bus</div><div class="kt-def">Transports required memory location from processor to memory. Uni-directional. Specifies memory locations only.</div></div>
+    <div class="kt"><div class="kt-name">Motherboard</div><div class="kt-def">The main circuit board in a computer that connects all the components together.</div></div>
+    <div class="kt"><div class="kt-name">Uni-directional</div><div class="kt-def">Able to do work in one direction only.</div></div>
+    <div class="kt"><div class="kt-name">Bi-directional</div><div class="kt-def">Able to work in two directions — to and from.</div></div>
+    <div class="kt"><div class="kt-name">Lane (PCI Express)</div><div class="kt-def">An interface for transferring data between a computer and an expansion card. Number of lanes expressed as x2, x4, x8, x16.</div></div>
+  </div>
+  <div class="sec-label">Interface Types</div>
+  <div class="card"><table>
+    <tr><th>Interface</th><th>Use</th><th>Speed</th></tr>
+    <tr><td><strong>USB</strong></td><td>Powering and/or communicating with external devices</td><td>USB 2.0: 480 Mbit/s · USB 3.2: 20 Gbit/s · USB4: 80 Gbit/s</td></tr>
+    <tr><td><strong>HDMI</strong></td><td>Delivering audio/video data to compatible devices</td><td>HDMI 1.4: 10.2 Gbit/s · HDMI 2.0: 18 Gbit/s · HDMI 2.1: 48 Gbit/s</td></tr>
+    <tr><td><strong>PCI Express (PCIe)</strong></td><td>Communicating with internal expansion cards; inside motherboard</td><td>Increases with number of lanes. Faster than USB and HDMI. Speed in GB/s.</td></tr>
+  </table></div>
+</div>
+</div>
+
+<!-- ===== CH 2 ===== -->
+<div class="chapter" id="ch02">
+<div class="section" id="p02a">
+  <div class="page-title">Number Systems</div>
+  <div class="page-sub">Chapter 2 · Data Representation · 2.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Bit</div><div class="kt-def">The smallest unit of data in a computer; a single binary digit — either 0 or 1.</div></div>
+    <div class="kt"><div class="kt-name">Byte</div><div class="kt-def">A group of 8 bits. The standard unit for representing one character in Extended ASCII.</div></div>
+    <div class="kt"><div class="kt-name">Leading zero</div><div class="kt-def">Zero placed left of the first non-zero digit. Does not change value but fills required digit count (e.g. 8 bits).</div></div>
+    <div class="kt"><div class="kt-name">Division by 2/16 method</div><div class="kt-def">Conversion technique: repeatedly divide by target base, recording remainders. Read remainders bottom to top.</div></div>
+  </div>
+
+  <div class="sec-label">Comparison Table</div>
+  <div class="card"><table>
+    <tr><th></th><th>Denary (Decimal)</th><th>Binary</th><th>Hexadecimal</th></tr>
+    <tr>
+      <td><strong>Base</strong></td>
+      <td>10</td>
+      <td>2</td>
+      <td>16</td>
+    </tr>
+    <tr>
+      <td><strong>Digits Used</strong></td>
+      <td>0–9</td>
+      <td>0, 1</td>
+      <td>A–F and 0–9<br><br>A = 10<br>B = 11<br>C = 12<br>D = 13<br>E = 14<br>F = 15</td>
+    </tr>
+    <tr>
+      <td><strong>Example</strong></td>
+      <td>178</td>
+      <td>101010</td>
+      <td>0x10</td>
+    </tr>
+    <tr>
+      <td><strong>Place Values</strong></td>
+      <td>As per math<br>1 in 178 = 100</td>
+      <td>Let index of position (starts from 0) be n<br>— Lowest is right, highest is left<br><strong>2^n = place value</strong></td>
+      <td>Let index of position (starts from 0) be n<br>— Lowest is right, highest is left<br><strong>16^n = place value</strong></td>
+    </tr>
+    <tr>
+      <td><strong>Steps</strong></td>
+      <td>
+        <strong>To Binary</strong><br>
+        Worked Example: Convert 135 to binary<br>
+        <span style="font-family:'Courier New',monospace;font-size:11px;color:var(--text3)">
+          135 ÷ 2 = 67 r 1<br>
+          67 ÷ 2 = 33 r 1<br>
+          33 ÷ 2 = 16 r 1<br>
+          16 ÷ 2 = 8 r 0<br>
+          8 ÷ 2 = 4 r 0<br>
+          4 ÷ 2 = 2 r 0<br>
+          2 ÷ 2 = 1 r 0<br>
+          1 ÷ 2 = 0 r 1 ← start reading here
+        </span><br>
+        Read remainders bottom-up: <strong>10000111</strong><br><br>
+        <strong>To Hexadecimal</strong><br>
+        Worked Example: Convert 1899 to hex<br>
+        <span style="font-family:'Courier New',monospace;font-size:11px;color:var(--text3)">
+          1899 ÷ 16 = 118 r 11 (11 = B)<br>
+          118 ÷ 16 = 7 r 6<br>
+          7 ÷ 16 = 0 r 7 ← start reading here
+        </span><br>
+        Read bottom-up: <strong>76B</strong>
+      </td>
+      <td>
+        <strong>To Denary</strong><br>
+        <ol style="padding-left:1rem;font-size:12px;color:var(--text2);line-height:1.9;margin-top:0.25rem">
+          <li>Write all the place values of the binary number</li>
+          <li>Multiply it with the corresponding digit (0/1)</li>
+          <li>Add it all up</li>
+        </ol>
+        <strong>To Hexadecimal</strong><br>
+        <ol style="padding-left:1rem;font-size:12px;color:var(--text2);line-height:1.9;margin-top:0.25rem">
+          <li>Group it into 4 groups starting from left side (like how in math it's 1, 000, 000)</li>
+          <li>Find the number of each group</li>
+          <li>Combine the letter configurations together</li>
+        </ol>
+      </td>
+      <td>
+        <strong>To Binary</strong><br>
+        <ol style="padding-left:1rem;font-size:12px;color:var(--text2);line-height:1.9;margin-top:0.25rem">
+          <li>Split into separate numbers</li>
+          <li>Find the binary of those numbers (for letters, use the binary of the number it represents)</li>
+          <li>Combine them together</li>
+        </ol>
+        <strong>To Denary</strong><br>
+        <ol style="padding-left:1rem;font-size:12px;color:var(--text2);line-height:1.9;margin-top:0.25rem">
+          <li>Convert every digit to its denary value</li>
+          <li>Multiply the corresponding denary values with the place values</li>
+          <li>Add together</li>
+        </ol>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Two's Complement</strong></td>
+      <td></td>
+      <td>
+        <strong>Range (For N bits)</strong><br>
+        — −2^(N−1) to 2^(N−1) − 1<br>
+        — Should not exceed<br><br>
+        <strong>The Left bit = 0, +ve</strong><br>
+        <strong>The Left bit = 1, −ve</strong><br><br>
+        When −ve:<br>
+        <ol style="padding-left:1rem;font-size:12px;color:var(--text2);line-height:1.9;margin-top:0.25rem">
+          <li>Flip all digits (1 → 0, 0 → 1)</li>
+          <li>Add 1 to the result (computationally)
+            <ul style="padding-left:1rem">
+              <li>Note 1 + 1 → will add 1 to the prev position and leave the current one as 0</li>
+            </ul>
+          </li>
+          <li>Put −ve sign in front</li>
+        </ol>
+      </td>
+      <td></td>
+    </tr>
+  </table></div>
+</div>
+<div class="section" id="p02b">
+  <div class="page-title">Two's Complement</div>
+  <div class="page-sub">Chapter 2 · Data Representation · 2.2</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Two's complement</div><div class="kt-def">System to represent positive and negative integers in binary using a fixed number of bits. Leftmost bit is the sign bit: 0 = positive, 1 = negative.</div></div>
+    <div class="kt"><div class="kt-name">Integer overflow</div><div class="kt-def">When a binary arithmetic operation produces a value exceeding the representable range. The value "wraps around" within the range.</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Range for N bits: −2^(N−1) to 2^(N−1) − 1</div>
+    <div class="card-body" style="margin-top:0.5rem">
+      Example for 8 bits: −128 to 127 — should not exceed this range.<br><br>
+      <strong>The Left bit = 0, +ve &nbsp;|&nbsp; The Left bit = 1, −ve</strong><br><br>
+      When −ve, to find the two's complement:<br>
+      <span class="tag t-purple">Step 1</span> Flip all digits (1 → 0, 0 → 1)<br>
+      <span class="tag t-purple">Step 2</span> Add 1 to the result — note 1 + 1 → will add 1 to the prev position and leave the current one as 0<br>
+      <span class="tag t-purple">Step 3</span> Put a −ve sign in front
+    </div>
+  </div>
+</div>
+<div class="section" id="p02c">
+  <div class="page-title">Characters &amp; Encoding</div>
+  <div class="page-sub">Chapter 2 · Data Representation · 2.3</div>
+
+  <div class="sec-label">Key Terms</div>
+  <div class="card"><table>
+    <tr><th>Term</th><th>Definition</th></tr>
+    <tr><td><strong>Character</strong></td><td>A unit of textual data — a symbol, letter, digit, or space.</td></tr>
+    <tr><td><strong>Character encoding</strong></td><td>The assignment of numbers (codes) to characters.</td></tr>
+    <tr><td><strong>ASCII</strong></td><td>American Standard Code for Information Interchange. The original standard used 7 bits (128 characters).</td></tr>
+    <tr><td><strong>Extended ASCII</strong></td><td>Uses 8 bits (1 byte) per character → 256 characters (codes 0–255, or 00₁₆ – FF₁₆).</td></tr>
+  </table></div>
+
+  <div class="sec-label">ASCII Key</div>
+  <div class="card"><table>
+    <tr>
+      <th>Char</th><th>Denary</th><th>Hex</th>
+      <th style="border-left:1px solid var(--border2)">Char</th><th>Denary</th><th>Hex</th>
+    </tr>
+    <tr>
+      <td>(space)</td><td>32</td><td>20</td>
+      <td style="border-left:1px solid var(--border2)"><strong>A</strong></td><td>65</td><td>41</td>
+    </tr>
+    <tr>
+      <td><strong>0</strong></td><td>48</td><td>30</td>
+      <td style="border-left:1px solid var(--border2)"><strong>Z</strong></td><td>90</td><td>5A</td>
+    </tr>
+    <tr>
+      <td><strong>9</strong></td><td>57</td><td>39</td>
+      <td style="border-left:1px solid var(--border2)"><strong>a</strong></td><td>97</td><td>61</td>
+    </tr>
+    <tr>
+      <td><strong>@</strong></td><td>64</td><td>40</td>
+      <td style="border-left:1px solid var(--border2)"><strong>z</strong></td><td>122</td><td>7A</td>
+    </tr>
+    <tr>
+      <td><strong>?</strong></td><td>63</td><td>3F</td>
+      <td style="border-left:1px solid var(--border2)">(del)</td><td>127</td><td>7F</td>
+    </tr>
+  </table>
+  <div style="font-size:11.5px;color:var(--text3);margin-top:0.75rem;font-style:italic">
+    Note: Largest possible 8-bit value = 2⁷ + 2⁶ + 2⁵ + 2⁴ + 2³ + 2² + 2¹ + 2⁰ = <strong>255</strong>
+  </div></div>
+
+  <div class="alert">
+    <strong>Key patterns to remember:</strong><br>
+    Digits 0–9 start at denary 48 (hex 30) — so '5' = 48+5 = 53<br>
+    Uppercase A–Z start at denary 65 (hex 41) — so 'C' = 65+2 = 67<br>
+    Lowercase a–z start at denary 97 (hex 61) — so 'c' = 97+2 = 99<br>
+    Difference between uppercase and lowercase = 32 (hex 20)
+  </div>
+</div>
+</div>
+
+<!-- ===== CH 3 ===== -->
+<div class="chapter" id="ch03">
+<div class="section" id="p03a">
+  <div class="page-title">Logic Gates &amp; Truth Tables</div>
+  <div class="page-sub">Chapter 3 · Logic Gates · 3.1</div>
+  <div class="card"><div class="card-body"><strong>Truth Table:</strong> A table that shows the resulting output for every possible combination of inputs for a logic gate or circuit.</div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.55rem;margin-top:1rem">
+    <div class="card"><div class="card-title">AND &nbsp;<code>Q = A·B</code></div><div class="card-body">Output 1 only when BOTH inputs are 1.<br><table style="margin-top:0.5rem"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div></div>
+    <div class="card"><div class="card-title">OR &nbsp;<code>Q = A+B</code></div><div class="card-body">Output 1 when AT LEAST ONE input is 1.<br><table style="margin-top:0.5rem"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></div></div>
+    <div class="card"><div class="card-title">NOT &nbsp;<code>Q = Ā</code></div><div class="card-body">Output is OPPOSITE of input.<br><table style="margin-top:0.5rem"><tr><th>A</th><th>Q</th></tr><tr><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td></tr></table></div></div>
+    <div class="card"><div class="card-title">NAND &nbsp;<code>Q = Ā·B̄</code></div><div class="card-body">Output 0 only when BOTH are 1. (Opposite of AND)<br><table style="margin-top:0.5rem"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></div></div>
+    <div class="card"><div class="card-title">NOR &nbsp;<code>Q = Ā+B̄</code></div><div class="card-body">Output 1 only when BOTH are 0. (Opposite of OR)<br><table style="margin-top:0.5rem"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></div></div>
+    <div class="card"><div class="card-title">XOR &nbsp;<code>Q = A⊕B</code></div><div class="card-body">Output 1 when inputs are DIFFERENT.<br><table style="margin-top:0.5rem"><tr><th>A</th><th>B</th><th>Q</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></div></div>
+  </div>
+</div>
+<div class="section" id="p03b">
+  <div class="page-title">Boolean Algebra</div>
+  <div class="page-sub">Chapter 3 · Logic Gates · 3.2</div>
+  <div class="card"><table>
+    <tr><th>Law</th><th>AND</th><th>OR</th><th>XOR</th></tr>
+    <tr><td><strong>Annulment</strong></td><td>A · 0 = 0</td><td>A + 1 = 1</td><td>—</td></tr>
+    <tr><td><strong>Identity</strong></td><td>A · 1 = A</td><td>A + 0 = A</td><td>A ⊕ 0 = A</td></tr>
+    <tr><td><strong>Idempotent</strong></td><td>A · A = A</td><td>A + A = A</td><td>—</td></tr>
+    <tr><td><strong>Self-inverting</strong></td><td>—</td><td>—</td><td>A ⊕ A = 0</td></tr>
+    <tr><td><strong>Complement</strong></td><td>Ā · A = 0</td><td>Ā + A = 1</td><td>Ā ⊕ A = 1</td></tr>
+    <tr><td><strong>Commutative</strong></td><td>A · B = B · A</td><td>A + B = B + A</td><td>A ⊕ B = B ⊕ A</td></tr>
+    <tr><td><strong>Absorption</strong></td><td>A · (A + B) = A</td><td>A + (A · B) = A</td><td>—</td></tr>
+    <tr><td><strong>De Morgan's</strong></td><td>Ā·B̄ = Ā + B̄</td><td>Ā+B̄ = Ā · B̄</td><td>—</td></tr>
+    <tr><td><strong>Distributive</strong></td><td>A·(B+C) = (A·B)+(A·C)</td><td>A+(B·C) = (A+C)·(A+B)</td><td>A·(B⊕C) = (A·B)⊕(A·C)</td></tr>
+  </table></div>
+  <div class="sec-label">Order of Operations</div>
+  <div class="card"><div class="card-body"><span class="tag t-purple">1</span> Brackets ( ) &nbsp;<span class="tag t-purple">2</span> NOT &nbsp;<span class="tag t-purple">3</span> AND &nbsp;<span class="tag t-purple">4</span> OR</div></div>
+  <div class="sec-label">Constructing Boolean Expressions from Truth Tables</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-green">Step 1</span> Find all rows where output Q = 1<br>
+    <span class="tag t-green">Step 2</span> For each such row, write a product (AND) term — use Ā if A=0, use A if A=1<br>
+    <span class="tag t-green">Step 3</span> Take the sum (OR) of all product terms<br><br>
+    Example: Q=1 when A=0,B=1,C=1 and A=1,B=1,C=0 → <code>Q = (Ā·B·C) + (A·B·C̄)</code>
+  </div></div>
+</div>
+</div>
+
+<!-- ===== CH 4 ===== -->
+<div class="chapter" id="ch04">
+<div class="section" id="p04a">
+  <div class="page-title">User Input &amp; String Manipulation</div>
+  <div class="page-sub">Chapter 4 · Programming · 4.1</div>
+  <div class="sec-label">User Input</div>
+  <div class="card"><div class="card-title">Reading input from the user</div><div class="card-body">
+    <code>input()</code> always returns a string — use <code>int()</code> or <code>float()</code> to convert.
+    <pre>my_number  = input("Enter an integer")         # returns string
+my_number1 = int(input("Enter an integer"))    # converts to int
+my_number2 = float(input("Enter an integer"))  # converts to float</pre>
+  </div></div>
+  <div class="sec-label">String Slicing</div>
+  <div class="card"><div class="card-body">
+    <pre>text = "Python"
+text[0:3]   # "Pyt"  — chars from index 0 up to (not including) 3
+text[-1:]   # "n"    — last character</pre>
+  </div></div>
+  <div class="sec-label">Useful String Methods</div>
+  <div class="card"><div class="card-body">
+    <pre>text = "Python"
+text.find("n")            # returns position of "n" → 5
+
+texts = ["hi", "i", "am", "pavi"]
+",".join(texts)           # "hi,i,am,pavi"
+
+text.split("t")           # splits at "t" → list of parts
+
+f"I code in {text}"       # f-string → "I code in Python"</pre>
+  </div></div>
+  <div class="sec-label">Text Cleaning</div>
+  <div class="card"><div class="card-body">
+    <pre>raw_text = "   Hello!!! My name is Alice...   "
+cleaned = raw_text.strip()    # remove leading/trailing spaces
+cleaned = cleaned.lower()     # convert to lowercase
+
+import string
+cleaned = "".join(char for char in cleaned if char not in string.punctuation)
+# removes all punctuation characters</pre>
+  </div></div>
+</div>
+<div class="section" id="p04b">
+  <div class="page-title">Conditionals &amp; Loops</div>
+  <div class="page-sub">Chapter 4 · Programming · 4.2</div>
+  <div class="sec-label">Conditional Logic (if / elif / else)</div>
+  <div class="card"><div class="card-body">
+    <pre>a = 1
+if a > 10:
+    print("guess a smaller number")
+elif a == 10:
+    print("WOW PERFECT NUMBER")
+else:
+    print("guess a larger number")</pre>
+    <br>Boolean operators: <code>and</code>, <code>or</code>, <code>not</code>
+  </div></div>
+  <div class="sec-label">For Loops</div>
+  <div class="card"><div class="card-body">
+    <pre>for i in range(5):          # 0, 1, 2, 3, 4
+    print(i)
+
+text = [":O", ":3", ":P"]
+for j in range(len(text)):  # iterate by index
+    print(text[j])
+
+for t in text:              # iterate directly (preferred)
+    print(t)</pre>
+  </div></div>
+  <div class="card"><div class="card-title">Nested loops — multiplication table</div><div class="card-body">
+    <pre>for i in range(1, 6):
+    for j in range(1, 6):
+        print(f"{i} x {j} = {i*j}")</pre>
+  </div></div>
+  <div class="sec-label">While Loops</div>
+  <div class="card"><div class="card-body">
+    <pre>while True:
+    if 10 > 1:
+        print("nothin")
+        break          # exits the loop</pre>
+  </div></div>
+  <div class="sec-label">Weekday Scheduling (datetime)</div>
+  <div class="card"><div class="card-body">
+    <pre>import datetime
+today = datetime.date.today()
+weekday = today.weekday()   # 0=Monday, 6=Sunday
+
+if weekday == 0:
+    print("Monday - review notes")
+elif weekday == 4:
+    print("Friday - practice quiz")
+elif weekday >= 5:
+    print("Weekend!")
+else:
+    print("Regular school day")</pre>
+  </div></div>
+</div>
+<div class="section" id="p04c">
+  <div class="page-title">Lists, Dictionaries &amp; Sorting</div>
+  <div class="page-sub">Chapter 4 · Programming · 4.3</div>
+  <div class="sec-label">List Operations</div>
+  <div class="card"><div class="card-body">
+    <pre>fruits = ["apple", "banana", "cherry"]
+fruits[0]               # "apple" — access by index
+fruits[-1]              # "cherry" — last element
+
+fruits.append("orange")       # add to end
+fruits.insert(1, "kiwi")      # insert at index 1
+fruits[1] = "blueberry"       # update element at index 1
+
+fruits.pop(0)                 # remove by index (returns the item)
+fruits.remove("cherry")       # remove first occurrence by value</pre>
+  </div></div>
+  <div class="sec-label">Dictionary-Based Data Aggregation</div>
+  <div class="card"><div class="card-body">
+    <pre>fruits = ["apple", "banana", "apple", "orange", "banana", "apple"]
+fruit_count = {}
+
+for fruit in fruits:
+    if fruit in fruit_count:
+        fruit_count[fruit] += 1
+    else:
+        fruit_count[fruit] = 1
+
+print(fruit_count)  # {'apple': 3, 'banana': 2, 'orange': 1}</pre>
+  </div></div>
+  <div class="sec-label">Sorting Data</div>
+  <div class="card"><div class="card-body">
+    <pre>students = [
+    {"name": "Alice",   "marks": 85},
+    {"name": "Bob",     "marks": 72},
+    {"name": "Charlie", "marks": 90}
+]
+# Sort by marks highest to lowest
+sorted_students = sorted(students, key=lambda s: s["marks"], reverse=True)
+
+for student in sorted_students:
+    print(student["name"], "-", student["marks"])</pre>
+  </div></div>
+</div>
+<div class="section" id="p04d">
+  <div class="page-title">Functions &amp; File I/O</div>
+  <div class="page-sub">Chapter 4 · Programming · 4.4</div>
+  <div class="sec-label">Functions (def / return)</div>
+  <div class="card"><div class="card-body">
+    <pre>def calculate_total_with_gst(price, gst_rate):
+    gst   = price * gst_rate
+    total = price + gst
+    return total
+
+total_price = calculate_total_with_gst(100, 0.08)
+print("Total price with GST:", total_price)  # 108.0</pre>
+  </div></div>
+  <div class="sec-label">File Input &amp; Output</div>
+  <div class="card"><div class="card-body">
+    <pre># Writing to a file
+with open("names.txt", "w") as file:
+    file.write("Alice\n")
+    file.write("Bob\n")
+
+# Reading line by line
+with open("names.txt", "r") as file:
+    for line in file:
+        print(line.strip())      # .strip() removes the \n newline
+
+# Read all lines into a list at once
+with open("names.txt", "r") as file:
+    lines = [line.strip() for line in file]
+    print(lines)  # ['Alice', 'Bob']</pre>
+  </div></div>
+  <div class="sec-label">Formatted Output</div>
+  <div class="card"><div class="card-body">
+    <pre>students = [{"name": "Alice", "marks": 85}, {"name": "Bob", "marks": 72}]
+
+print(f"{'Name':<10} {'Marks':>5}")  # left-align Name, right-align Marks
+print("-" * 15)
+for s in students:
+    print(f"{s['name']:<10} {s['marks']:>5}")
+# Name       Marks
+# ---------------
+# Alice         85
+# Bob           72</pre>
+  </div></div>
+  <div class="sec-label">Date &amp; Time Computations</div>
+  <div class="card"><div class="card-body">
+    <pre>import datetime
+today     = datetime.date.today()
+exam_date = datetime.date(2025, 11, 5)
+days_left = (exam_date - today).days
+print("Days left until exam:", days_left)</pre>
+  </div></div>
+</div>
+<div class="section" id="p04e">
+  <div class="page-title">Algorithms &amp; Random</div>
+  <div class="page-sub">Chapter 4 · Programming · 4.5</div>
+  <div class="sec-label">Common Algorithm Patterns</div>
+  <div class="card"><div class="card-title">Finding min / max in a list</div><div class="card-body"><ul>
+    <li>Check if the list is empty — if so return <code>None</code></li>
+    <li>Initialise <code>min_value</code> with the first element, <code>min_index</code> to 0</li>
+    <li>Iterate through the rest of the list — if a smaller value is found, update both value and index</li>
+    <li>Simplified with Python's built-in <code>min()</code> / <code>max()</code> if index not needed</li>
+  </ul></div></div>
+  <div class="card"><div class="card-title">Sum &amp; average</div><div class="card-body"><ul>
+    <li>Initialise <code>total = 0</code>, iterate through list adding each value</li>
+    <li>Average = <code>total / len(list)</code> — handle empty list to avoid <code>ZeroDivisionError</code></li>
+    <li>Simplify with Python's built-in <code>sum()</code> and <code>len()</code></li>
+  </ul></div></div>
+  <div class="card"><div class="card-title">Linear search (finding index of a value)</div><div class="card-body"><ul>
+    <li>Initialise <code>search_index = None</code></li>
+    <li>Iterate through list — if match found, set <code>search_index</code> to current index and <code>break</code></li>
+    <li><code>list.index()</code> raises an error if not found; <code>str.find()</code> returns −1 if not found</li>
+  </ul></div></div>
+  <div class="card"><div class="card-title">Extracting values based on criteria</div><div class="card-body"><ul>
+    <li>Initialise <code>extract = ""</code> (or <code>[]</code> for lists)</li>
+    <li>Iterate — if item meets criterion (e.g. <code>.isdigit()</code>, <code>.isalpha()</code>), append to extract</li>
+    <li>Alternatives: <code>filter()</code> function or list comprehension</li>
+  </ul></div></div>
+  <div class="card"><div class="card-title">Splitting a string by delimiter</div><div class="card-body"><ul>
+    <li>Initialise <code>pieces = []</code> and <code>current = 0</code></li>
+    <li>Use <code>s.find(delimiter, current)</code> to find next delimiter; slice and append piece; repeat</li>
+    <li>Built-in: <code>str.split(delimiter)</code> — without arguments splits on whitespace and omits empty strings</li>
+  </ul></div></div>
+  <div class="sec-label">Random Module</div>
+  <div class="card"><div class="card-body">
+    <pre>import random
+
+# Random item from list or string
+my_list = ["apple", "banana", "cherry"]
+random.choice(my_list)         # e.g. "banana"
+random.choice("PYTHON")        # e.g. "T"
+
+# Random float between two values (inclusive)
+random.uniform(10.0, 20.0)     # e.g. 14.73
+
+# Random integer in range (both ends inclusive)
+random.randint(1, 10)          # e.g. 7</pre>
+  </div></div>
+</div>
+</div>
+
+<!-- ===== CH 5 ===== -->
+<div class="chapter" id="ch05">
+<div class="section" id="p05a">
+  <div class="page-title">Input Validation</div>
+  <div class="page-sub">Chapter 5 · Section 5.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Data validation</div><div class="kt-def">The process of ensuring that input data is sensible, complete and within acceptable boundaries.</div></div>
+    <div class="kt"><div class="kt-name">Length check</div><div class="kt-def">Ensures that list or string input data is not too short or too long.</div></div>
+    <div class="kt"><div class="kt-name">Range check</div><div class="kt-def">Ensures that a number is within a particular range of values.</div></div>
+    <div class="kt"><div class="kt-name">Presence check</div><div class="kt-def">Ensures that all required inputs are provided.</div></div>
+    <div class="kt"><div class="kt-name">Format check</div><div class="kt-def">Ensures that input data follows a particular pattern (e.g. date format DD/MM/YYYY).</div></div>
+    <div class="kt"><div class="kt-name">Existence check</div><div class="kt-def">Ensures that input data already exists or does not exist in the system.</div></div>
+    <div class="kt"><div class="kt-name">Check digit</div><div class="kt-def">A digit added to a product code or identifier to help prevent errors in the decoding or entry process.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ===== CH 6 ===== -->
+<div class="chapter" id="ch06">
+<div class="section" id="p06a">
+  <div class="page-title">Error Types &amp; Test Cases</div>
+  <div class="page-sub">Chapter 6 · Testing &amp; Debugging · 6.1</div>
+  <div class="sec-label">Three Types of Error</div>
+  <div class="card"><div class="card-title">Syntax Error</div><div class="def coral"><div class="def-lbl">Definition</div>Errors in the grammatical rules of the programming language — e.g. misspelling a keyword like <code>Print</code> instead of <code>print</code>.</div></div>
+  <div class="card"><div class="card-title">Logic Error</div><div class="def coral"><div class="def-lbl">Definition</div>The program runs but produces incorrect or unexpected output due to flawed reasoning or incorrect algorithms. Can be "hidden".</div></div>
+  <div class="card"><div class="card-title">Runtime Error</div><div class="def coral"><div class="def-lbl">Definition</div>Errors that occur while the program is running — e.g. dividing by zero, accessing an index out of range.</div></div>
+  <div class="sec-label">Three Test Case Conditions</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-green">Normal</span> Expected input during normal use. At least one test case per type of expected input.<br><br>
+    <span class="tag t-amber">Boundary</span> Input at the limit of what the program is designed for. Test both sides — valid limit and just-outside invalid limit.<br><br>
+    <span class="tag t-red">Error</span> Invalid or unexpected input — tests that the program handles errors gracefully.
+  </div></div>
+</div>
+<div class="section" id="p06b">
+  <div class="page-title">Debugging Techniques</div>
+  <div class="page-sub">Chapter 6 · Testing &amp; Debugging · 6.2</div>
+  <div class="card"><div class="card-title">Print statements (tracing)</div><div class="card-body">Insert <code>print()</code> statements to display values of important variables as the program runs. Valuable information on how variables change over time.</div></div>
+  <div class="card"><div class="card-title">Trace table (dry run)</div><div class="card-body">Perform a manual "dry run" of the program or algorithm, following each step one by one with specific input data. Tabulates and records every change in variables and outputs.</div></div>
+  <div class="card"><div class="card-title">Backtracking</div><div class="card-body">Work backward from the point where unintended behaviour is observed to identify the logic error. Helps understand "hidden" logic errors.</div></div>
+  <div class="card"><div class="card-title">Incremental development</div><div class="card-body">Make small additions and changes, then test incrementally. Avoids writing large amounts of code at once. Allows more thorough testing during development.</div></div>
+  <div class="card"><div class="card-title">Commenting out</div><div class="card-body">Temporarily disable code by inserting <code>#</code> at the start of lines. Narrows down the possible locations of bugs.</div></div>
+</div>
+</div>
+
+<!-- ===== CH 8 ===== -->
+<div class="chapter" id="ch08">
+<div class="section" id="p08a">
+  <div class="page-title">Software Engineering — Waterfall Model</div>
+  <div class="page-sub">Chapter 8 · Section 8.1</div>
+  <div class="card"><div class="card-body">Software engineering is the process of designing, creating, and maintaining software applications.</div></div>
+  <div class="sec-label">Five Stages of the Waterfall Model</div>
+  <div class="card"><div class="card-title"><span class="tag t-blue">Stage 1</span> Gather Requirements</div><div class="card-body">Determine the nature of the problem, why a program is needed, and what it's expected to do. Interview users, specify inputs and outputs. Write test cases. UI requirements can be sketched as mock-ups.</div></div>
+  <div class="card"><div class="card-title"><span class="tag t-blue">Stage 2</span> Design Solutions</div><div class="card-body">Plan an algorithm before writing code. Manually solve simplified examples, break down problems (decomposition), plan with flowcharts. Key skills: decomposition and generalisation.</div></div>
+  <div class="card"><div class="card-title"><span class="tag t-blue">Stage 3</span> Write Code</div><div class="card-body">Translate the planned algorithm into efficient computer code. Done after requirements and design to avoid discarding code. Generative AI can assist but requires verification and raises plagiarism concerns.</div></div>
+  <div class="card"><div class="card-title"><span class="tag t-blue">Stages 4 &amp; 5</span> Test and Refine</div><div class="card-body">Uncover imperfections, fix bugs, ensure program meets requirements. Reasons for refinement: programmer mistakes (minor corrections) or unsuitable algorithms from design stage (may require major re-evaluation).</div></div>
+</div>
+</div>
+
+<!-- ===== CH 9 ===== -->
+<div class="chapter" id="ch09">
+<div class="section" id="p09a">
+  <div class="page-title">Spreadsheets — Key Terms</div>
+  <div class="page-sub">Chapter 9 · Section 9.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Spreadsheet</div><div class="kt-def">An electronic worksheet used to manage and manipulate data arranged in columns and rows.</div></div>
+    <div class="kt"><div class="kt-name">Cell</div><div class="kt-def">The space for data in a particular column and row of a spreadsheet.</div></div>
+    <div class="kt"><div class="kt-name">Cell address</div><div class="kt-def">Location name for a cell formed by its column name and row number (e.g. B3).</div></div>
+    <div class="kt"><div class="kt-name">Range address</div><div class="kt-def">Location name for a rectangular range of cells — top-left address, colon, bottom-right address (e.g. A1:C5).</div></div>
+    <div class="kt"><div class="kt-name">Formula</div><div class="kt-def">A way to perform calculations on data in a spreadsheet; may contain functions, operators, and cell or range references.</div></div>
+    <div class="kt"><div class="kt-name">Cell reference</div><div class="kt-def">Description of a cell that can be used in a spreadsheet formula.</div></div>
+    <div class="kt"><div class="kt-name">Range reference</div><div class="kt-def">Description of multiple cells that can be used in a spreadsheet formula.</div></div>
+    <div class="kt"><div class="kt-name">Conditional Formatting</div><div class="kt-def">A spreadsheet feature which automatically formats a cell based on given criteria.</div></div>
+    <div class="kt"><div class="kt-name">Absolute reference</div><div class="kt-def">A cell reference that does not change when a formula is copied — indicated by a $ sign (e.g. $A$1).</div></div>
+    <div class="kt"><div class="kt-name">Relative reference</div><div class="kt-def">A cell reference that adjusts automatically when a formula is copied to a new location.</div></div>
+  </div>
+</div>
+<div class="section" id="p09b">
+  <div class="page-title">Date &amp; Text Functions</div>
+  <div class="page-sub">Chapter 9 · Spreadsheets · 9.2</div>
+  <div class="sec-label">Date Functions</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=TODAY()</div><div class="fn-desc">Returns today's date.</div><div class="fn-ex">→ 15/03/2026</div></div>
+    <div class="fn-card"><div class="fn-name">=NOW()</div><div class="fn-desc">Returns the current date and time.</div><div class="fn-ex">→ 15/03/2026 07:22</div></div>
+    <div class="fn-card"><div class="fn-name">=DAYS(end_date, start_date)</div><div class="fn-desc">Returns the number of days between two dates.</div><div class="fn-ex">=DAYS("31/03/2026","01/03/2026") → 30</div></div>
+  </div>
+  <div class="sec-label">Text Functions</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=CONCAT(text1, text2, …)</div><div class="fn-desc">Joins multiple text strings together into one.</div><div class="fn-ex">=CONCAT("Hello"," ","World") → "Hello World"</div></div>
+    <div class="fn-card"><div class="fn-name">=FIND(find_text, within_text, [start_num])</div><div class="fn-desc">Returns the position of a substring. Case-sensitive.</div><div class="fn-ex">=FIND("e","Excel") → 2</div></div>
+    <div class="fn-card"><div class="fn-name">=SEARCH(find_text, within_text, [start_num])</div><div class="fn-desc">Returns the position of a substring. NOT case-sensitive.</div><div class="fn-ex">=SEARCH("e","Excel") → 1</div></div>
+    <div class="fn-card"><div class="fn-name">=LEFT(text, num_chars)</div><div class="fn-desc">Extracts characters from the left side of a text string.</div><div class="fn-ex">=LEFT("Excel",2) → "Ex"</div></div>
+    <div class="fn-card"><div class="fn-name">=RIGHT(text, num_chars)</div><div class="fn-desc">Extracts characters from the right side of a text string.</div><div class="fn-ex">=RIGHT("Excel",2) → "el"</div></div>
+    <div class="fn-card"><div class="fn-name">=MID(text, start_num, num_chars)</div><div class="fn-desc">Extracts characters from the middle of a text string.</div><div class="fn-ex">=MID("Excel",2,3) → "xce"</div></div>
+    <div class="fn-card"><div class="fn-name">=LEN(text)</div><div class="fn-desc">Returns the number of characters in a text string.</div><div class="fn-ex">=LEN("Excel") → 5</div></div>
+  </div>
+</div>
+<div class="section" id="p09c">
+  <div class="page-title">Logical Functions</div>
+  <div class="page-sub">Chapter 9 · Spreadsheets · 9.3</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=IF(logical_test, value_if_true, value_if_false)</div><div class="fn-desc">Returns one value if TRUE, another if FALSE.</div><div class="fn-ex">=IF(A1>50,"Pass","Fail")</div></div>
+    <div class="fn-card"><div class="fn-name">=AND(logical1, logical2, …)</div><div class="fn-desc">Returns TRUE if ALL conditions are TRUE.</div><div class="fn-ex">=AND(A1>0, A1&lt;100) → TRUE</div></div>
+    <div class="fn-card"><div class="fn-name">=OR(logical1, logical2, …)</div><div class="fn-desc">Returns TRUE if ANY condition is TRUE.</div><div class="fn-ex">=OR(A1="Yes", A1="Maybe")</div></div>
+    <div class="fn-card"><div class="fn-name">=NOT(logical)</div><div class="fn-desc">Reverses the logical value — TRUE becomes FALSE, FALSE becomes TRUE.</div><div class="fn-ex">=NOT(A1>10)</div></div>
+  </div>
+</div>
+<div class="section" id="p09d">
+  <div class="page-title">Lookup Functions</div>
+  <div class="page-sub">Chapter 9 · Spreadsheets · 9.4</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</div><div class="fn-desc">Searches the FIRST COLUMN of a table and returns a value from a column to the right. Use FALSE for exact match.</div><div class="fn-ex">=VLOOKUP(A2, B2:D10, 3, FALSE)</div></div>
+    <div class="fn-card"><div class="fn-name">=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])</div><div class="fn-desc">Searches the TOP ROW of a table and returns a value from a row below. Use FALSE for exact match.</div><div class="fn-ex">=HLOOKUP(A2, B1:J3, 2, FALSE)</div></div>
+    <div class="fn-card"><div class="fn-name">=INDEX(array, row_num, [column_num])</div><div class="fn-desc">Returns the value at a specific row and column in a range or array.</div><div class="fn-ex">=INDEX(A1:C5, 3, 2) → row 3, col 2</div></div>
+    <div class="fn-card"><div class="fn-name">=MATCH(lookup_value, lookup_array, [match_type])</div><div class="fn-desc">Returns the POSITION of a value in a range. Use 0 for exact match.</div><div class="fn-ex">=MATCH("Apple", A1:A10, 0) → position</div></div>
+  </div>
+  <div class="alert"><strong>VLOOKUP vs HLOOKUP:</strong> VLOOKUP searches vertically (first column). HLOOKUP searches horizontally (top row). INDEX+MATCH is more flexible than both.</div>
+</div>
+<div class="section" id="p09e">
+  <div class="page-title">Math Functions</div>
+  <div class="page-sub">Chapter 9 · Spreadsheets · 9.5</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=SUM(number1, number2, …)</div><div class="fn-desc">Adds numbers or a range of numbers together.</div><div class="fn-ex">=SUM(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=SUMIF(range, criteria, [sum_range])</div><div class="fn-desc">Adds values in a range that meet a specified condition.</div><div class="fn-ex">=SUMIF(A1:A10,">50",B1:B10)</div></div>
+    <div class="fn-card"><div class="fn-name">=ROUND(number, num_digits)</div><div class="fn-desc">Rounds a number to the specified number of decimal places.</div><div class="fn-ex">=ROUND(3.14159, 2) → 3.14</div></div>
+    <div class="fn-card"><div class="fn-name">=CEILING.MATH(number, [significance])</div><div class="fn-desc">Rounds a number UP to the nearest integer or multiple of significance.</div><div class="fn-ex">=CEILING.MATH(4.2) → 5</div></div>
+    <div class="fn-card"><div class="fn-name">=FLOOR.MATH(number, [significance])</div><div class="fn-desc">Rounds a number DOWN to the nearest integer or multiple of significance.</div><div class="fn-ex">=FLOOR.MATH(4.9) → 4</div></div>
+    <div class="fn-card"><div class="fn-name">=MOD(number, divisor)</div><div class="fn-desc">Returns the remainder after dividing a number by a divisor.</div><div class="fn-ex">=MOD(10, 3) → 1</div></div>
+    <div class="fn-card"><div class="fn-name">=QUOTIENT(numerator, denominator)</div><div class="fn-desc">Returns the integer portion of a division (drops the remainder).</div><div class="fn-ex">=QUOTIENT(10, 3) → 3</div></div>
+    <div class="fn-card"><div class="fn-name">=POWER(number, power)</div><div class="fn-desc">Returns the result of a number raised to a power.</div><div class="fn-ex">=POWER(2, 3) → 8</div></div>
+    <div class="fn-card"><div class="fn-name">=SQRT(number)</div><div class="fn-desc">Returns the square root of a number.</div><div class="fn-ex">=SQRT(25) → 5</div></div>
+    <div class="fn-card"><div class="fn-name">=RAND()</div><div class="fn-desc">Returns a random decimal number between 0 and 1. Changes every recalculation.</div><div class="fn-ex">→ e.g. 0.7341</div></div>
+    <div class="fn-card"><div class="fn-name">=RANDBETWEEN(bottom, top)</div><div class="fn-desc">Returns a random integer between the two specified values (inclusive).</div><div class="fn-ex">=RANDBETWEEN(1,100) → e.g. 76</div></div>
+  </div>
+</div>
+<div class="section" id="p09f">
+  <div class="page-title">Statistical Functions</div>
+  <div class="page-sub">Chapter 9 · Spreadsheets · 9.6</div>
+  <div class="fn-grid">
+    <div class="fn-card"><div class="fn-name">=AVERAGE(number1, …)</div><div class="fn-desc">Returns the arithmetic mean (average) of a set of values.</div><div class="fn-ex">=AVERAGE(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=AVERAGEIF(range, criteria, [avg_range])</div><div class="fn-desc">Returns the average of values that meet a specified condition.</div><div class="fn-ex">=AVERAGEIF(A1:A10,">50")</div></div>
+    <div class="fn-card"><div class="fn-name">=COUNT(value1, …)</div><div class="fn-desc">Counts the number of NUMERIC values in a range.</div><div class="fn-ex">=COUNT(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=COUNTA(value1, …)</div><div class="fn-desc">Counts the number of NON-EMPTY cells (including text).</div><div class="fn-ex">=COUNTA(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=COUNTBLANK(range)</div><div class="fn-desc">Counts the number of EMPTY cells in a range.</div><div class="fn-ex">=COUNTBLANK(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=COUNTIF(range, criteria)</div><div class="fn-desc">Counts values in a range that meet a specified condition.</div><div class="fn-ex">=COUNTIF(A1:A10,">50")</div></div>
+    <div class="fn-card"><div class="fn-name">=MAX(number1, …)</div><div class="fn-desc">Returns the LARGEST value in a set of values.</div><div class="fn-ex">=MAX(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=MIN(number1, …)</div><div class="fn-desc">Returns the SMALLEST value in a set of values.</div><div class="fn-ex">=MIN(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=MEDIAN(number1, …)</div><div class="fn-desc">Returns the MIDDLE value when values are arranged in order.</div><div class="fn-ex">=MEDIAN(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=MODE.SNGL(number1, …)</div><div class="fn-desc">Returns the MOST COMMON value in a data set.</div><div class="fn-ex">=MODE.SNGL(A1:A10)</div></div>
+    <div class="fn-card"><div class="fn-name">=LARGE(array, k)</div><div class="fn-desc">Returns the k-th LARGEST value in a data set.</div><div class="fn-ex">=LARGE(A1:A10, 2) → 2nd largest</div></div>
+    <div class="fn-card"><div class="fn-name">=SMALL(array, k)</div><div class="fn-desc">Returns the k-th SMALLEST value in a data set.</div><div class="fn-ex">=SMALL(A1:A10, 2) → 2nd smallest</div></div>
+    <div class="fn-card"><div class="fn-name">=RANK.EQ(number, ref, [order])</div><div class="fn-desc">Returns the rank of a number. Order 0 = descending (largest=rank 1), order 1 = ascending.</div><div class="fn-ex">=RANK.EQ(A1, A1:A10, 0)</div></div>
+  </div>
+  <div class="alert"><strong>COUNT vs COUNTA vs COUNTBLANK:</strong> COUNT = numeric cells only. COUNTA = any non-empty cell (including text). COUNTBLANK = empty cells only.</div>
+</div>
+</div>
+
+<!-- ===== CH 10 ===== -->
+<div class="chapter" id="ch10">
+<div class="section" id="p10a">
+  <div class="page-title">Introduction to Computer Networks</div>
+  <div class="page-sub">Chapter 10 · Section 10.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Computer network</div><div class="kt-def">A system of two or more devices connected together by a transmission medium for the exchange of data.</div></div>
+    <div class="kt"><div class="kt-name">Transmission medium</div><div class="kt-def">A means of connecting two or more computers together using copper cables, radio waves or light pulses, so that they may exchange data and interact with each other.</div></div>
+  </div>
+  <div class="sec-label">Advantages vs Disadvantages</div>
+  <div class="card"><table>
+    <tr><th>Advantages</th><th>Disadvantages</th></tr>
+    <tr><td>Shared storage and resources (printers, files)</td><td>Initial costs — setup and hardware</td></tr>
+    <tr><td>Shared Internet access</td><td>Maintenance costs</td></tr>
+    <tr><td>Shared software — stored on central server, deployed over network</td><td>Security risks — virus/worm spreading through one infected device</td></tr>
+    <tr><td>Communication — instant messages and emails between devices</td><td>Server outages — if server fails, entire network is affected</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p10b">
+  <div class="page-title">Wired &amp; Wireless Networks</div>
+  <div class="page-sub">Chapter 10 · Section 10.2.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Wired network</div><div class="kt-def">A network of devices connected by physical cables.</div></div>
+    <div class="kt"><div class="kt-name">Ethernet</div><div class="kt-def">The most commonly used wired network standard for LANs. Uses twisted pairs of copper wires to reduce interference.</div></div>
+    <div class="kt"><div class="kt-name">Wireless network</div><div class="kt-def">A network of devices in which signals are transmitted without physical cables, using electromagnetic waves such as radio waves and microwaves.</div></div>
+    <div class="kt"><div class="kt-name">Wi-Fi</div><div class="kt-def">The most common wireless network standard using radio waves. Signals weakened by walls, metal frames, or microwave interference.</div></div>
+    <div class="kt"><div class="kt-name">Fibre optic cable</div><div class="kt-def">Transmits data using light pulses. Faster and less susceptible to interference than copper cables, but more expensive.</div></div>
+  </div>
+  <div class="sec-label">Wired vs Wireless</div>
+  <div class="card"><table>
+    <tr><th>Factor</th><th>Wired</th><th>Wireless</th></tr>
+    <tr><td><strong>Cost</strong></td><td>Initially cheaper; grows with cables</td><td>Initially expensive; more cost-effective as grows</td></tr>
+    <tr><td><strong>Speed &amp; bandwidth</strong></td><td>Faster; dedicated connection</td><td>Slower; affected by interference and distance</td></tr>
+    <tr><td><strong>Reliability</strong></td><td>More reliable; less interference</td><td>Less reliable; interference from radio waves/obstructions</td></tr>
+    <tr><td><strong>Security</strong></td><td>More secure; harder to intercept</td><td>Less secure; hackers don't need physical access</td></tr>
+    <tr><td><strong>Mobility</strong></td><td>Low; fixed connection points</td><td>High; move freely within range</td></tr>
+    <tr><td><strong>Scalability</strong></td><td>Cumbersome; each device needs cables</td><td>Easy; but interference increases with more devices</td></tr>
+    <tr><td><strong>Organisation</strong></td><td>Disorganised (cables)</td><td>Neater, no cables</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p10c">
+  <div class="page-title">LAN, WAN &amp; Topologies</div>
+  <div class="page-sub">Chapter 10 · Sections 10.2.2 &amp; 10.2.4</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">LAN (Local Area Network)</div><div class="kt-def">A network of computing devices connected within a small geographical area, typically within the same building. Typically faster than larger networks.</div></div>
+    <div class="kt"><div class="kt-name">WAN (Wide Area Network)</div><div class="kt-def">A network covering a large-scale geographical area across multiple locations. The Internet is an example of a public WAN.</div></div>
+    <div class="kt"><div class="kt-name">MAN (Metropolitan Area Network)</div><div class="kt-def">A network covering two or more buildings within the same town or city — larger than LAN, smaller than WAN.</div></div>
+    <div class="kt"><div class="kt-name">Topology</div><div class="kt-def">The physical layout of a network in terms of devices and connections.</div></div>
+  </div>
+  <div class="sec-label">Star vs Mesh</div>
+  <div class="card"><table>
+    <tr><th>Factor</th><th>Star</th><th>Mesh</th></tr>
+    <tr><td><strong>How it works</strong></td><td>Central hardware; all devices connect to it</td><td>Devices connect to each other and relay messages</td></tr>
+    <tr><td><strong>Complexity</strong></td><td>Less complex</td><td>More complex</td></tr>
+    <tr><td><strong>Cost</strong></td><td>Lower; one central device</td><td>Higher; more hardware needed</td></tr>
+    <tr><td><strong>Robustness</strong></td><td>Less robust — central hardware is single point of failure</td><td>More robust — multiple routes; continues if one device fails</td></tr>
+    <tr><td><strong>Range</strong></td><td>Smaller; limited by distance to central hardware</td><td>Larger; each device added extends range</td></tr>
+    <tr><td><strong>Standards</strong></td><td>Highly standardised</td><td>Not highly standardised; may not be compatible</td></tr>
+  </table></div>
+  <div class="alert"><strong>Exam note:</strong> In a star topology, broken central hardware stops the whole network (true), but a broken cable only disconnects ONE device — not the whole network (false).</div>
+</div>
+<div class="section" id="p10d">
+  <div class="page-title">Client-Server &amp; P2P Networks</div>
+  <div class="page-sub">Chapter 10 · Section 10.2.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Client</div><div class="kt-def">A device that initiates a connection to a server to request for resources and services.</div></div>
+    <div class="kt"><div class="kt-name">Server</div><div class="kt-def">A device that shares resources with and responds to requests from clients. Usually higher capacity and more powerful.</div></div>
+    <div class="kt"><div class="kt-name">Bandwidth</div><div class="kt-def">The average number of bits transmitted per second from source to destination. Measured in Mbps or Gbps.</div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Feature</th><th>Client-server</th><th>P2P</th></tr>
+    <tr><td><strong>Function</strong></td><td>Data shared via dedicated servers; distinct roles</td><td>Data shared directly; each device is both client and server</td></tr>
+    <tr><td><strong>Bandwidth</strong></td><td>Typically high; centralised control</td><td>Varies; may reduce if one device handles many requests</td></tr>
+    <tr><td><strong>Security</strong></td><td>High; access rights controlled centrally</td><td>Low; security handled by each device</td></tr>
+    <tr><td><strong>Setup cost</strong></td><td>High; specialised servers needed</td><td>Low; basic devices can act as servers</td></tr>
+    <tr><td><strong>Storage</strong></td><td>Centralised; managed by admin</td><td>Decentralised; managed by individual users</td></tr>
+    <tr><td><strong>Backups</strong></td><td>Easy to schedule</td><td>Harder; stored locally on each device</td></tr>
+    <tr><td><strong>Application</strong></td><td>Businesses/organisations</td><td>Homes/small businesses</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p10e">
+  <div class="page-title">Protocols &amp; Error Detection</div>
+  <div class="page-sub">Chapter 10 · Section 10.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Network protocol</div><div class="kt-def">A set of standards and rules that govern how two or more devices communicate over a network.</div></div>
+    <div class="kt"><div class="kt-name">Packet</div><div class="kt-def">A unit of broken-up data containing a header with source/destination addresses needed for transmission.</div></div>
+    <div class="kt"><div class="kt-name">Packet number (sequence number)</div><div class="kt-def">A number in a packet's header indicating its position in the sequence. Used to reassemble packets in order at the destination.</div></div>
+    <div class="kt"><div class="kt-name">Parity bit</div><div class="kt-def">An additional bit (0 or 1) appended to binary data. Even parity: total 1-bits must be even. Odd parity: total 1-bits must be odd. Simplest error detection method.</div></div>
+    <div class="kt"><div class="kt-name">Parity check</div><div class="kt-def">An error-checking technique using a parity bit. Cannot detect errors where an even number of bits are corrupted.</div></div>
+    <div class="kt"><div class="kt-name">Checksum</div><div class="kt-def">A calculated value used to determine the integrity of transmitted data. More reliable than parity — can detect even-number bit errors.</div></div>
+    <div class="kt"><div class="kt-name">Echo check</div><div class="kt-def">Receiver sends a copy of received data back to the sender. Sender compares with original and resends if different. Doubles traffic but detects more error types.</div></div>
+    <div class="kt"><div class="kt-name">ARQ (Automatic Repeat Request)</div><div class="kt-def">Sender automatically resends data if no acknowledgement is received within the timeout period. Addresses both corruption (NACK) and packet loss (timeout).</div></div>
+    <div class="kt"><div class="kt-name">ACK / NACK</div><div class="kt-def">ACK = positive acknowledgement (data received correctly). NACK = negative acknowledgement (data corrupted; resend).</div></div>
+    <div class="kt"><div class="kt-name">Timeout (ARQ)</div><div class="kt-def">A time limit for the sender to wait for acknowledgement. Should be at least the round-trip transmission time.</div></div>
+    <div class="kt"><div class="kt-name">TCP/IP</div><div class="kt-def">Transmission Control Protocol / Internet Protocol — the two related protocols used by devices to communicate over the Internet.</div></div>
+  </div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-green">ACK received</span> Data received without errors — transmission complete.<br><br>
+    <span class="tag t-red">NACK received</span> Data corrupted — sender resends immediately.<br><br>
+    <span class="tag t-amber">Timeout occurs</span> No response in time — sender assumes data or ACK was lost; resends automatically.
+  </div></div>
+</div>
+<div class="section" id="p10f">
+  <div class="page-title">Home Networks &amp; Network Hardware</div>
+  <div class="page-sub">Chapter 10 · Section 10.4</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">ISP (Internet Service Provider)</div><div class="kt-def">An organisation that offers services for accessing the Internet. Provides hardware for a gateway connection.</div></div>
+    <div class="kt"><div class="kt-name">Gateway</div><div class="kt-def">A device that serves as an entry and exit point for communication with devices not in the local network.</div></div>
+    <div class="kt"><div class="kt-name">Modem</div><div class="kt-def">Device responsible for modulation and demodulation — converts between digital data and signals suitable for long-distance ISP transmission.</div></div>
+    <div class="kt"><div class="kt-name">Modulation / Demodulation</div><div class="kt-def">Modulation: conversion of digital data into a form suitable for long-distance transmission. Demodulation: converting received signals back into digital data.</div></div>
+    <div class="kt"><div class="kt-name">NIC (Network Interface Controller)</div><div class="kt-def">Hardware that provides the interface for data transfer between a device and a network. Any networked device needs an NIC. Each NIC has a unique MAC address.</div></div>
+    <div class="kt"><div class="kt-name">Network switch</div><div class="kt-def">Connects multiple devices into ONE network. Uses MAC addresses to forward packets only to the intended device, preventing unnecessary traffic.</div></div>
+    <div class="kt"><div class="kt-name">WAP (Wireless Access Point)</div><div class="kt-def">Lets wireless devices connect to a wired network via Wi-Fi. Has an Ethernet connection to a switch or router. Wireless and wired devices form a single LAN.</div></div>
+    <div class="kt"><div class="kt-name">SSID</div><div class="kt-def">A string of up to 32 bytes that identifies the Wi-Fi network created by a WAP so devices can connect to it.</div></div>
+    <div class="kt"><div class="kt-name">Router</div><div class="kt-def">Network hardware that forwards packets BETWEEN separate networks using IP addresses. Unlike a switch, keeps connected networks separate.</div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Hardware</th><th>Function</th><th>Addresses used</th></tr>
+    <tr><td><strong>Modem</strong></td><td>Converts digital ↔ ISP signals for Internet access</td><td>—</td></tr>
+    <tr><td><strong>NIC</strong></td><td>Connects a device to a network</td><td>Has a MAC address</td></tr>
+    <tr><td><strong>Switch</strong></td><td>Connects multiple devices into ONE network (LAN)</td><td>MAC addresses</td></tr>
+    <tr><td><strong>WAP</strong></td><td>Lets wireless devices join a wired network</td><td>SSID (Wi-Fi name)</td></tr>
+    <tr><td><strong>Router</strong></td><td>Forwards packets BETWEEN separate networks</td><td>IP addresses</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p10g">
+  <div class="page-title">MAC, IPv4 &amp; IPv6 Addresses</div>
+  <div class="page-sub">Chapter 10 · Section 10.4.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Network address</div><div class="kt-def">A unique name in the form of a sequence of bytes assigned to each device so transmitted data can be directed to the correct destination.</div></div>
+    <div class="kt"><div class="kt-name">MAC address</div><div class="kt-def">A unique and permanent 48-bit (6-byte) hardware address assigned to a NIC. Format: six hexadecimal pairs (e.g. 20:24:0B:AD:C0:DE). Used by switches within a LAN.</div></div>
+    <div class="kt"><div class="kt-name">IPv4 address</div><div class="kt-def">A 32-bit (4-byte) IP address shown as four denary numbers 0–255 separated by dots (e.g. 10.133.16.165). Supports ~4.3 billion addresses.</div></div>
+    <div class="kt"><div class="kt-name">IPv6 address</div><div class="kt-def">A 128-bit (16-byte) IP address shown as eight groups of 4 hex digits separated by colons. Introduced in 1998 to solve IPv4 exhaustion. Supports 2¹²⁸ addresses.</div></div>
+    <div class="kt"><div class="kt-name">Routing prefix</div><div class="kt-def">The part of an IP address that identifies the network. Devices in the same network share the same routing prefix.</div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Type</th><th>Bits</th><th>Format</th><th>Number system</th><th>Permanent?</th><th>Used by</th></tr>
+    <tr><td><strong>MAC</strong></td><td>48</td><td>NN:NN:NN:DD:DD:DD</td><td>Hexadecimal</td><td class="yes">Yes</td><td>Switches (within LAN)</td></tr>
+    <tr><td><strong>IPv4</strong></td><td>32</td><td>A.B.C.D (0–255)</td><td>Denary</td><td class="no">No</td><td>Routers (across LANs)</td></tr>
+    <tr><td><strong>IPv6</strong></td><td>128</td><td>8 groups of 4 hex digits</td><td>Hexadecimal</td><td class="no">No</td><td>Routers (across LANs)</td></tr>
+  </table></div>
+  <div class="sec-label">IPv6 Shortening Rules</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-blue">Rule 1</span> Leading zeros in any group can be omitted — e.g. <code>0020</code> → <code>20</code><br><br>
+    <span class="tag t-blue">Rule 2</span> ONE consecutive section of all-zero groups can be replaced with <code>::</code><br><br>
+    <span class="tag t-red">Rule 3</span> Only ONE such replacement allowed — using <code>::</code> twice is invalid.
+  </div></div>
+  <div class="alert"><strong>Exam trap:</strong> Valid MAC uses only hex digits (0–9, A–F) — "G" is invalid. Valid IPv4 has each number 0–255 only — 300 is invalid.</div>
+</div>
+</div>
+
+<!-- ===== CH 11 ===== -->
+<div class="chapter" id="ch11">
+<div class="section" id="p11a">
+  <div class="page-title">Security &amp; Privacy</div>
+  <div class="page-sub">Chapter 11 · Section 11.1</div>
+  <div class="row2">
+    <div class="card"><div class="card-title">Security</div><div class="def teal"><div class="def-lbl">Definition</div>The practice of protecting the confidentiality, integrity and availability of data.</div><div class="card-body">Applies to all kinds of data. Like a padlock keeping intruders out.</div></div>
+    <div class="card"><div class="card-title">Privacy</div><div class="def teal"><div class="def-lbl">Definition</div>The practice of protecting the confidentiality and control of personal data.</div><div class="card-body">Focused on personal data (name, DOB, address, IP). Like curtains controlling what others can see.</div></div>
+  </div>
+  <div class="sec-label">CIA Triad</div>
+  <div class="card"><div class="card-title">Confidentiality</div><div class="def"><div class="def-lbl">Definition</div>Protection of data from unauthorised access. Required for both security and privacy.</div><div class="card-body">Occurs whenever data owned by someone is used by someone else without permission.<ul><li>Bank account info used to steal money or commit fraud</li><li>Intruders can publicise private information (e.g. cyberbullying)</li><li>Disclosure of customer info or trade secrets → legal consequences for businesses</li></ul></div></div>
+  <div class="card"><div class="card-title">Integrity</div><div class="def"><div class="def-lbl">Definition</div>Protection of data from unauthorised modification. When altered without permission, data becomes untrustworthy — especially for decision-making.</div><div class="card-body"><ul><li>Account info for bank transaction modified such that money is transferred to intruder's account</li><li>Medical records modified in healthcare → incorrect treatments</li></ul></div></div>
+  <div class="card"><div class="card-title">Availability</div><div class="def"><div class="def-lbl">Definition</div>The ability to access data in a timely and uninterrupted fashion.</div><div class="card-body">Data becomes inaccessible for many reasons: equipment failure, network congestion, natural disasters.<ul><li>Denial-of-service attack may overwhelm a server with excessive requests such that it cannot respond to authorised requests</li><li>Integrity and availability are related: unauthorised modification can cause data corruption, affecting availability</li></ul></div></div>
+  <div class="sec-label">Key Terms</div>
+  <div class="card">
+    <div class="def"><div class="def-lbl">Personal Data</div>Any data related to a person that may allow that person to be identified (e.g. name, DOB, address, IP address).</div>
+    <div class="def"><div class="def-lbl">Data Corruption</div>The introduction of errors and inconsistencies into data, potentially making it unusable.</div>
+    <div class="def"><div class="def-lbl">Denial-of-service (DoS) attack</div>A type of attack where a server is overwhelmed with excessive requests so it cannot respond or responds very slowly to legitimate requests.</div>
+  </div>
+  <div class="sec-label">Security vs Privacy</div>
+  <div class="card"><table>
+    <tr><th>Factor</th><th>Security</th><th>Privacy</th></tr>
+    <tr><td>Kind of data</td><td>Data in general</td><td>Personal data specifically</td></tr>
+    <tr><td>Protected from</td><td>Unauthorised access, modification, reduced availability. Malicious/illegal acts.</td><td>Unauthorised access, reduced control. Even non-malicious acts user doesn't consent to.</td></tr>
+    <tr><td>How enforced</td><td>Encryption, Computer Misuse Act, best practices</td><td>Encryption, PDPA, privacy settings</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p11b">
+  <div class="page-title">Threats</div>
+  <div class="page-sub">Chapter 11 · Section 11.2</div>
+  <div class="card"><div class="card-title">Adware</div><div class="def coral"><div class="def-lbl">Definition</div>A type of malware that installs itself without the user's knowledge and displays unwanted advertisements.</div><div class="card-body"><ul><li>Installing itself without the user's knowledge threatens the computer's integrity as it leaves the door open for other forms of malware to be installed</li><li>Some adware collect user data without permission to display relevant ads (behaves like spyware)</li><li>Displayed ads may promote phishing sites and scams to steal personal data</li></ul></div></div>
+  <div class="card"><div class="card-title">Spyware</div><div class="def coral"><div class="def-lbl">Definition</div>A type of hidden malware that secretly collects personal information and transmits it to attackers without the user's knowledge.</div><div class="card-body"><ul><li>Collected data can be used to gain access to even more of the user's data</li><li>Threat to both security (confidentiality) and privacy</li><li>Note: a virus attaches to programs; a worm copies itself to other computers without attachment</li></ul></div></div>
+  <div class="card"><div class="card-title">Pharming</div><div class="def coral"><div class="def-lbl">Definition</div>The interception of requests sent from a computer to a legitimate website and the redirection of those requests to a fake website to steal personal data.</div><div class="card-body"><ul><li>More serious form of phishing — URL looks correct but site is fake</li><li>For pharming to work, the attacker must either have malware running on the victim's computer OR have taken control of a network device (router/server)</li></ul></div></div>
+  <div class="card"><div class="card-title">Cookies</div><div class="def coral"><div class="def-lbl">Definition</div>Small pieces of data stored by the web browser when a user visits a website.</div><div class="card-body"><ul><li>Not malicious on their own — used for authentication (keeping users logged in)</li><li>Can track user movements and preferences across multiple websites — threat to privacy</li><li>Advertising companies use cookies across sites to build user profiles</li></ul></div></div>
+  <div class="card"><div class="card-title">Phishing</div><div class="def coral"><div class="def-lbl">Definition</div>The use of emails, messages and fake websites that appear to be from reputable companies to steal personal data from users.</div><div class="card-body">Signs: requests for personal data, spelling errors, generic greetings ("Dear Customer"), suspicious email addresses, suspicious links, urgent requests.</div></div>
+  <div class="card"><div class="card-title">Human Actions</div><div class="def coral"><div class="def-lbl">Definition</div>Physical or non-physical actions that can cause data corruption or expose private data, either maliciously or accidentally.</div><div class="card-body"><strong>Physical:</strong><ul><li>Data corruption due to exposing storage media to physical impact or extreme temperatures</li><li>Data corruption due to not ejecting storage device properly before physical removal</li></ul><strong>Non-physical:</strong><ul><li>Overwriting data due to multiple users working on the same file</li><li>Data corruption due to entering incorrect data</li></ul></div></div>
+  <div class="alert"><strong>Key distinction:</strong> Phishing uses a fake URL in an email link. Pharming shows a fake site even when the correct URL is typed.</div>
+</div>
+<div class="section" id="p11c">
+  <div class="page-title">Defences</div>
+  <div class="page-sub">Chapter 11 · Section 11.3</div>
+  <div class="card"><div class="card-title">Anti-malware</div><div class="def teal"><div class="def-lbl">Definition</div>Software to detect, remove and stop malware from running.</div><div class="card-body"><ul><li>Detects and stops malware that is about to be run</li><li>Detects and stops malware that is already running</li><li>Scans user's computer to detect and remove malware</li><li>Relies on a list of signatures of each known malware version — must be updated regularly to be effective against new malware</li></ul></div></div>
+  <div class="card"><div class="card-title">Firewall</div><div class="def teal"><div class="def-lbl">Definition</div>A device or computer program that prevents unauthorised access to or from a network.</div><div class="card-body"><ul><li>Computers connected to a network are more susceptible to intrusion as unauthorised access can occur without physical presence of an intruder</li><li>Monitors data transmitted through a network; data is either blocked or allowed to pass through based on rules configured by the administrator</li><li>Can be a device or a program</li></ul></div></div>
+  <div class="card"><div class="card-title">Encryption</div><div class="def teal"><div class="def-lbl">Definition</div>The process of encoding data so that a secret key is required to read the data.</div><div class="card-body"><ul><li>Secret key is a sequence of bytes</li><li>Before data is decoded by the key, it appears as random meaningless data</li><li>Used to protect data from unauthorised access by allowing only authorised users to have the secret key</li><li>Websites must use encryption by default so sensitive data such as passwords appear as random, meaningless data during transmission</li></ul></div></div>
+  <div class="card"><div class="card-title">PDPA (Personal Data Protection Act)</div><div class="def teal"><div class="def-lbl">Definition</div>A law that governs the collection, protection and use of personal data in Singapore.</div><div class="card-body">When organisations collect personal data, they must:<ul><li>Seek consent from the individual</li><li>Disclose the purpose for collecting data when seeking consent</li><li>Retain the data for only as long as necessary to fulfil the stated purpose</li></ul>Violations result in heavy fines.</div></div>
+  <div class="sec-label">Good Computing Practices</div>
+  <div class="card"><div class="card-title">Authentication &amp; MFA</div><div class="card-body">Authentication = verifying identity. Three factors: (1) something you know (password), (2) something you own (phone/security token), (3) something you are (biometrics — fingerprint, face, iris, DNA). Strong passwords: mix of lowercase, uppercase, numbers, symbols. Unique per account; update every 90 days.</div></div>
+  <div class="card"><div class="card-title">Other good practices</div><div class="card-body">
+    <span class="tag t-green">Update software</span> regularly to patch bugs exploited by malware.<br>
+    <span class="tag t-green">Manage cookies</span> delete or block untrusted website cookies in browser settings.<br>
+    <span class="tag t-green">Make backups</span> stored on a separate device so data can be recovered after corruption.<br>
+    <span class="tag t-green">Identify scams</span> check for errors, suspicious addresses, generic greetings, and urgent requests.
+  </div></div>
+</div>
+<div class="section" id="p11d">
+  <div class="page-title">Analysis of Defences</div>
+  <div class="page-sub">Chapter 11 · Section 11.4</div>
+  <div class="card"><table>
+    <tr><th>Threat</th><th>Anti-malware</th><th>Firewall</th><th>Encryption</th><th>PDPA</th></tr>
+    <tr><td><strong>Adware</strong></td><td class="eff-h">Highly effective</td><td class="eff-s">Somewhat</td><td class="eff-n">Not effective</td><td class="eff-n">Not effective</td></tr>
+    <tr><td><strong>Spyware</strong></td><td class="eff-h">Highly effective</td><td class="eff-s">Somewhat</td><td class="eff-s">Somewhat</td><td class="eff-n">Not effective</td></tr>
+    <tr><td><strong>Cookies</strong></td><td class="eff-n">Not effective</td><td class="eff-s">Somewhat</td><td class="eff-n">Not effective</td><td class="eff-h">Highly effective</td></tr>
+    <tr><td><strong>Phishing</strong></td><td class="eff-s">Somewhat</td><td class="eff-s">Somewhat</td><td class="eff-n">Not effective</td><td class="eff-n">Not effective</td></tr>
+    <tr><td><strong>Pharming</strong></td><td class="eff-s">Somewhat</td><td class="eff-s">Somewhat</td><td class="eff-n">Not effective</td><td class="eff-n">Not effective</td></tr>
+    <tr><td><strong>Human actions</strong></td><td class="eff-h">Highly effective</td><td class="eff-h">Highly effective</td><td class="eff-h">Highly effective</td><td class="eff-h">Highly effective</td></tr>
+  </table></div>
+  <div class="alert"><strong>Key insight:</strong> PDPA and encryption don't help against malicious threats (adware, spyware, phishing, pharming) because criminals ignore legal protections and encryption doesn't stop users from willingly giving data to fake sites.</div>
+</div>
+</div>
+
+<!-- ===== CH 12 ===== -->
+<div class="chapter" id="ch12">
+<div class="section" id="p12a">
+  <div class="page-title">Intellectual Property</div>
+  <div class="page-sub">Chapter 12 · Section 12.1</div>
+  <div class="card"><div class="card-title">Intellectual Property (IP)</div><div class="def"><div class="def-lbl">Definition</div>Creations of the mind that have value but can exist purely as data with no physical form.</div><div class="card-body">Examples: software, music, designs, artwork, source code, business logos.</div></div>
+  <div class="sec-label">3 Conditions for Something to Be IP</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-purple">1. Originality &amp; Creativity</span> Must be original and show creativity — cannot be copied from existing works.<br><br>
+    <span class="tag t-teal">2. Fixation</span> Must be saved in a tangible form (e.g. digital file). A mere idea that isn't recorded is NOT IP.<br><br>
+    <span class="tag t-amber">3. Ownership</span> Must have an identifiable human author. In Singapore, only humans can be authors — AI-generated content without human modification is not copyrightable.
+  </div></div>
+  <div class="card"><div class="card-body"><span class="yes">Is IP:</span> Sculptures, business logos, source code, songs, photographs, designs<br><span class="no">Not IP:</span> Facts, titles (usually too short), unrecorded ideas</div></div>
+</div>
+<div class="section" id="p12b">
+  <div class="page-title">Copyright &amp; Licenses</div>
+  <div class="page-sub">Chapter 12 · Section 12.2</div>
+  <div class="row2">
+    <div class="card"><div class="card-title">Copyright</div><div class="def"><div class="def-lbl">Definition</div>The legal right of owners to control the use and distribution of their intellectual property.</div><div class="card-body">Applies automatically when work is created — no registration needed.</div></div>
+    <div class="card"><div class="card-title">License</div><div class="def"><div class="def-lbl">Definition</div>An official description of activities that are authorised or forbidden by the owner of IP.</div><div class="card-body">Can be granted for free or after a fee. Owners can allow some uses while restricting others.</div></div>
+  </div>
+  <div class="card"><div class="card-body" style="font-size:12px;color:var(--text3)"><strong>Note on AI content:</strong> AI-generated content without a human author is NOT copyrightable in Singapore. If a human makes significant creative changes, the human-authored parts may be protected.</div></div>
+</div>
+<div class="section" id="p12c">
+  <div class="page-title">Software Licenses</div>
+  <div class="page-sub">Chapter 12 · Section 12.3 — Know all 4 types</div>
+  <div class="card"><div class="card-title">Proprietary Software</div><div class="def"><div class="def-lbl">Definition</div>Commercial software for which most legal protections under copyright are retained.</div><div class="card-body">NOT legal to copy, modify, or distribute. Source code kept secret. Terms via EULA.<br><em>Examples: Windows, macOS, Excel, Photoshop</em></div></div>
+  <div class="card"><div class="card-title">Freeware</div><div class="def"><div class="def-lbl">Definition</div>Proprietary software that is available for use at no cost.</div><div class="card-body">Source code still secret — modifying illegal. Copying/distributing often allowed.<br><em>Examples: Adobe Reader, Skype, Chrome</em></div></div>
+  <div class="card"><div class="card-title">Shareware</div><div class="def"><div class="def-lbl">Definition</div>Demonstration software distributed free but for a specific evaluation period only.</div><div class="card-body">After trial, must pay to continue. Source code kept secret.<br><em>Examples: WinRAR, Camtasia</em></div></div>
+  <div class="card"><div class="card-title">FOSS (Free and Open-Source Software)</div><div class="def"><div class="def-lbl">Definition</div>Software where users are given the freedom to change, copy, study, and share the software and its source code.</div><div class="card-body"><strong>"Free" = freedom to use, NOT free of charge.</strong><br><em>Examples: Linux, Python, Blender, Scratch</em></div></div>
+  <div class="row2">
+    <div class="card"><div class="card-title">Creative Commons (CC)</div><div class="card-body">Like FOSS but for non-software content (books, photos, music). Do NOT use CC licenses for software.</div></div>
+    <div class="card"><div class="card-title">Public Domain</div><div class="card-body">Copyright has expired, surrendered, or is inapplicable. Anyone can copy, modify, distribute. Still cite to avoid plagiarism.</div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Type</th><th>Cost</th><th>Source code</th><th>Copy?</th><th>Modify?</th></tr>
+    <tr><td>Proprietary</td><td>Usually paid</td><td class="no">Secret</td><td class="no">No</td><td class="no">No</td></tr>
+    <tr><td>Freeware</td><td class="yes">Free</td><td class="no">Secret</td><td class="par">Often yes</td><td class="no">No</td></tr>
+    <tr><td>Shareware</td><td class="par">Free (trial)</td><td class="no">Secret</td><td class="par">Often yes</td><td class="no">No</td></tr>
+    <tr><td>FOSS</td><td class="yes">Free*</td><td class="yes">Open</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+  </table><div style="font-size:11px;color:var(--text3);margin-top:8px;font-style:italic">*"Free" in FOSS means freedom, not necessarily free of charge.</div></div>
+  <div class="alert"><strong>Exam trap:</strong> "FOSS is free of charge" → FALSE. "Free" = freedom.</div>
+</div>
+<div class="section" id="p12d">
+  <div class="page-title">Software Piracy</div>
+  <div class="page-sub">Chapter 12 · Section 12.4</div>
+  <div class="card"><div class="card-title">Software Piracy</div><div class="def"><div class="def-lbl">Definition</div>The crime of copying, distributing and/or using copyrighted software in a manner not permitted by its license.</div><div class="card-body">Examples: installing more copies than allowed, sharing with unlicensed users, using a crack, downloading from illegitimate websites.</div></div>
+  <div class="card"><div class="card-title">Crack</div><div class="def"><div class="def-lbl">Definition</div>A program that modifies software so that the software cannot detect that it is being used illegally.</div><div class="card-body">Using a crack is software piracy even if you own a legitimate copy.</div></div>
+  <div class="card"><div class="card-title">Risks of pirated software</div><div class="card-body">May contain spyware, malware, or viruses → identity theft, data loss, system failures. Also causes revenue loss for developers → prices rise for legitimate buyers.</div></div>
+</div>
+<div class="section" id="p12e">
+  <div class="page-title">Infringement &amp; Plagiarism</div>
+  <div class="page-sub">Chapter 12 · Section 12.5</div>
+  <div class="row2">
+    <div class="card"><div class="card-title">Copyright Infringement</div><div class="def"><div class="def-lbl">Definition</div>The use or distribution of copyrighted work without the permission of the copyright owner.</div><div class="card-body">Penalty in Singapore for wilful commercial infringement: fine up to <strong>$20,000</strong> or up to <strong>6 months</strong> prison.</div></div>
+    <div class="card"><div class="card-title">Plagiarism</div><div class="def"><div class="def-lbl">Definition</div>The act of passing off someone else's original work as your own.</div><div class="card-body">An ethical offence, not necessarily a legal one. Can overlap with infringement but they are different.</div></div>
+  </div>
+  <div class="card"><div class="card-title">Key example</div><div class="card-body">Dan copies public domain code and submits it as his own.<br>→ <span class="no">Plagiarism</span> (passing off someone else's work)<br>→ <span class="yes">Not copyright infringement</span> (public domain has no copyright)</div></div>
+  <div class="card"><div class="card-title">Key distinctions for exams</div><div class="card-body">
+    <strong>Freeware vs FOSS:</strong> Both free to use, but freeware source code is secret and cannot be modified.<br><br>
+    <strong>Freeware vs Shareware:</strong> Freeware is permanently free. Shareware is only free for a trial period.<br><br>
+    <strong>"Free" in FOSS:</strong> Means freedom, NOT price.<br><br>
+    <strong>CC vs FOSS license:</strong> CC is for non-software content. FOSS licenses are for software.<br><br>
+    <strong>Copyright infringement vs plagiarism:</strong> You can plagiarise without infringing (copying public domain without credit). You can infringe without plagiarising (copying with credit but without permission).
+  </div></div>
+</div>
+</div>
+
+<!-- ===== CH 13 ===== -->
+<div class="chapter" id="ch13">
+<div class="section" id="p13a">
+  <div class="page-title">Communications Industry</div>
+  <div class="page-sub">Chapter 13 · Section 13.1.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Digitalisation</div><div class="kt-def">Conversion of information into digital format. Digital transmission includes error detection and correction — more resilient to noise than analogue.</div></div>
+    <div class="kt"><div class="kt-name">Analogue transmission</div><div class="kt-def">Communication where any interference or noise directly affects the clarity of the message. Before computers, most communications were analogue.</div></div>
+    <div class="kt"><div class="kt-name">Digital transmission</div><div class="kt-def">Communication that includes mechanisms for error detection and correction, ensuring clarity even in noisy environments.</div></div>
+    <div class="kt"><div class="kt-name">Mobile computing</div><div class="kt-def">Use of portable computing devices (laptops, smartphones). As of 2024, ~60% of web views are on mobile devices.</div></div>
+  </div>
+  <div class="card"><div class="card-title">Real-time multimedia communication</div><div class="def blue"><div class="def-lbl">Key idea</div>Digital transmission enabled text, images, audio and video to be sent in real time across long distances. Led to video conferencing replacing face-to-face meetings.</div></div>
+  <div class="card"><div class="card-title">Accessibility &amp; globalisation</div><div class="def blue"><div class="def-lbl">Key idea</div>Internet enables seamless exchange of information across borders. AI can automatically transcribe and translate messages into different languages with remarkable speed and accuracy.</div></div>
+  <div class="card"><div class="card-title">Social media &amp; misinformation</div><div class="def coral"><div class="def-lbl">Risk</div>Social media promotes content based on engagement, not accuracy — can amplify false information. AI-generated fake media makes it harder to discern truth from falsehood.</div></div>
+  <div class="card"><div class="card-title">Security &amp; privacy risks</div><div class="def coral"><div class="def-lbl">Risk</div>Digital communication is susceptible to cyberattacks. Widespread use of the Internet and data analysis makes it easier to track online movements and preferences of users.</div></div>
+</div>
+<div class="section" id="p13b">
+  <div class="page-title">Education Industry</div>
+  <div class="page-sub">Chapter 13 · Section 13.1.2</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Distance learning</div><div class="kt-def">Teachers and students geographically separated; not required to be physically present in a classroom. Before computers: mail-based, causing significant delays.</div></div>
+    <div class="kt"><div class="kt-name">Personalised learning</div><div class="kt-def">Lessons adjusted to suit individual needs of each student using data analysis and AI. Can be automated for thousands of students.</div></div>
+    <div class="kt"><div class="kt-name">Adaptive assessment</div><div class="kt-def">Assignments where difficulty is automatically adjusted to match each student's skill level.</div></div>
+    <div class="kt"><div class="kt-name">Digital literacy</div><div class="kt-def">Skills needed to effectively and safely use digital technologies in everyday life and the workplace. Now essential in school curricula.</div></div>
+    <div class="kt"><div class="kt-name">LMS (Learning Management System)</div><div class="kt-def">Platform that facilitates online learning, manages assignments, tracks progress. E.g. Singapore Student Learning Space (SLS).</div></div>
+  </div>
+  <div class="card"><table>
+    <tr><th>Area</th><th>Before</th><th>Now</th></tr>
+    <tr><td><strong>Access to information</strong></td><td>Visit library or consult experts</td><td>Unparalleled access online; extended to disadvantaged learners</td></tr>
+    <tr><td><strong>Personalised learning</strong></td><td>Significant manual effort per student</td><td>AI and data analysis automate for thousands of students</td></tr>
+    <tr><td><strong>Distance learning</strong></td><td>Conducted via mail — significant delays</td><td>Online; qualifications regardless of geography</td></tr>
+    <tr><td><strong>Assessment &amp; feedback</strong></td><td>Manual grading; slow feedback</td><td>Auto-grading with immediate feedback; adaptive difficulty</td></tr>
+    <tr><td><strong>Digital literacy</strong></td><td>Not in curriculum</td><td>Essential; teachers themselves need training</td></tr>
+  </table></div>
+</div>
+<div class="section" id="p13c">
+  <div class="page-title">Transportation Industry</div>
+  <div class="page-sub">Chapter 13 · Section 13.1.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">GPS (Global Positioning System)</div><div class="kt-def">Uses satellite data to determine a user's location and provide real-time navigational directions. Requires GPS satellites, Internet, and electricity — printed maps still needed when unavailable.</div></div>
+    <div class="kt"><div class="kt-name">Autonomous vehicle</div><div class="kt-def">Vehicle capable of operating with reduced or no human intervention, using sensors, cameras, computers, and AI. Levels range from basic assistance to full automation.</div></div>
+    <div class="kt"><div class="kt-name">LIDAR (Light Detecting and Ranging)</div><div class="kt-def">Bounces pulses of light off surroundings to sense the environment in 3D — used in autonomous vehicles.</div></div>
+    <div class="kt"><div class="kt-name">Traffic monitoring</div><div class="kt-def">Using location data from GPS-enabled mobile devices to track vehicle speed and number on roads, providing real-time traffic estimates.</div></div>
+    <div class="kt"><div class="kt-name">Contactless payment</div><div class="kt-def">Payment verified over a computer network by physical card or biometric authentication. Replaced physical tickets in public transport.</div></div>
+  </div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-red">Ethical concerns (autonomous vehicles):</span><ul style="margin-top:0.5rem">
+      <li>If an accident occurs, software must make moral choices — e.g. prioritise occupants vs pedestrians</li>
+      <li>Accountability unclear — who is responsible: owner or software developer?</li>
+      <li>Privacy: location data may be misused to track individuals or reveal home/work addresses</li>
+      <li>Employment: as automation becomes commonplace, some drivers may lose their jobs</li>
+    </ul>
+  </div></div>
+</div>
+<div class="section" id="p13d">
+  <div class="page-title">Retail Industry</div>
+  <div class="page-sub">Chapter 13 · Section 13.1.4</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Inventory management</div><div class="kt-def">Tracking stock to ensure demand can be met without overstocking. Before: manual counting and ledger books.</div></div>
+    <div class="kt"><div class="kt-name">Stocktaking</div><div class="kt-def">The process of counting and recording the amount of stock, now done quickly and reliably using barcode scanners.</div></div>
+    <div class="kt"><div class="kt-name">Barcode</div><div class="kt-def">Label uniquely identifying a product, read by a barcode scanner.</div></div>
+    <div class="kt"><div class="kt-name">NFC tag (Near-Field Communication)</div><div class="kt-def">Small electronic device read wirelessly — more efficient than barcodes for real-time stock tracking.</div></div>
+    <div class="kt"><div class="kt-name">Self-checkout counter</div><div class="kt-def">Automated kiosk for customers to scan and pay themselves. Reduces wait times but increases shoplifting risk.</div></div>
+    <div class="kt"><div class="kt-name">E-commerce</div><div class="kt-def">Buying and selling over the Internet. Not limited by physical space or business hours. Wider product range and personalised recommendations. Risks: scammers, privacy/security of payment data.</div></div>
+  </div>
+</div>
+<div class="section" id="p13e">
+  <div class="page-title">Falsehoods &amp; POFMA</div>
+  <div class="page-sub">Chapter 13 · Section 13.2</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Engagement rate</div><div class="kt-def">A measure of how much users actively interact with a social media post — e.g. clicks, comments, shares, likes.</div></div>
+    <div class="kt"><div class="kt-name">Feed (social media)</div><div class="kt-def">A feature of social media sites where posts from other users are displayed as a continuously updated stream of content.</div></div>
+    <div class="kt"><div class="kt-name">Post (social media)</div><div class="kt-def">Any content (e.g. text, pictures, videos, links) shared by a user on social media.</div></div>
+    <div class="kt"><div class="kt-name">Filter bubble</div><div class="kt-def">A situation where a user's social media feed only contains content they agree with, leading to underexposure to alternative viewpoints.</div></div>
+    <div class="kt"><div class="kt-name">POFMA</div><div class="kt-def">Protection from Online Falsehoods and Manipulation Act (Singapore, 2019). Targets false statements of fact communicated online against the public interest. Does NOT cover opinions, satire or parody.</div></div>
+    <div class="kt"><div class="kt-name">Correction Direction</div><div class="kt-def">A POFMA order requiring an offender to put up a correction notice against the original post.</div></div>
+    <div class="kt"><div class="kt-name">Stop Communication Direction</div><div class="kt-def">A POFMA order (for more serious cases) requiring an offender to take down the original post.</div></div>
+    <div class="kt"><div class="kt-name">Declared Online Location</div><div class="kt-def">A site blacklisted for spreading 3+ falsehoods within 6 months — barred from profiting in Singapore.</div></div>
+  </div>
+  <div class="card"><div class="card-body">Social media promotes posts by engagement for 3 reasons: <span class="tag t-blue">1. Relevance to users</span> <span class="tag t-blue">2. Incentivise creators</span> <span class="tag t-blue">3. Advertising revenue</span><br><br>But <strong>high engagement ≠ accurate content</strong> — unethical creators spread falsehoods and outrage-bait. AI produces realistic fake media.</div></div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-amber">First offence</span> Correction Direction or Stop Communication Direction. Fine and/or imprisonment.<br><br>
+    <span class="tag t-red">Repeated offences (3+ within 6 months)</span> Site declared a Declared Online Location — blacklisted and barred from profiting in Singapore.
+  </div></div>
+</div>
+</div>
+
+<!-- ===== CH 14 ===== -->
+<div class="chapter" id="ch14">
+<div class="section" id="p14a">
+  <div class="page-title">Artificial Intelligence</div>
+  <div class="page-sub">Chapter 14 · Section 14.1</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Artificial Intelligence (AI)</div><div class="kt-def">The ability of a computer to perform complex tasks without constant human guidance and improve its performance as more data is collected.</div></div>
+    <div class="kt"><div class="kt-name">Face recognition</div><div class="kt-def">Detects, locates, identifies, and differentiates human faces in photos/videos. Used in security (device unlocking) and media (organising photos).</div></div>
+    <div class="kt"><div class="kt-name">Voice recognition</div><div class="kt-def">Converts spoken language to text, identifies voices. Used for hands-free operation (voice commands) and automating transcription.</div></div>
+    <div class="kt"><div class="kt-name">Generative AI</div><div class="kt-def">AI that can produce text (brainstorm, summarise, write code), images, audio and other content. E.g. ChatGPT, GitHub Copilot. Generated code may be incorrect and raises plagiarism concerns.</div></div>
+  </div>
+  <div class="sec-label">AI Risks &amp; Unintended Consequences</div>
+  <div class="card"><div class="card-title">Overfitting &amp; Underfitting</div><div class="def coral"><div class="def-lbl">Definition</div>Overfitting: model learns noise in training data too closely — high accuracy on training data but poor generalisation on new data. Underfitting: model is too simple to learn underlying patterns.</div><div class="card-body"><ul><li>Overfitting: learns noise, poor generalisation on new data</li><li>Underfitting: model too simple, can't pick up more complex patterns</li><li><strong>Fix:</strong> more data, better (more complex) models</li></ul></div></div>
+  <div class="card"><div class="card-title">Bias and Discrimination</div><div class="def coral"><div class="def-lbl">Definition</div>AI systems can perpetuate or amplify biases present in training data, leading to discriminatory outcomes when applied to new, diverse populations.</div><div class="card-body"><ul><li><strong>Prejudice bias:</strong> reflects societal stereotypes present in training data</li><li><strong>Selection bias:</strong> too small a sample size leads to inaccurate or unrepresentative data</li><li>Example: Thumbnail generator consistently showing lighter-skinned faces over darker-skinned faces</li></ul></div></div>
+  <div class="card"><div class="card-title">Privacy and Surveillance Risks</div><div class="def coral"><div class="def-lbl">Definition</div>AI's ability to identify individuals and track activities raises privacy concerns, especially when large datasets use personal info without consent.</div><div class="card-body"><ul><li>Large datasets might use personal info without consent</li><li>Example: face recognition identifying individuals without their knowledge</li><li><strong>Fix:</strong> privacy laws, PDPA</li></ul></div></div>
+  <div class="card"><div class="card-title">Copyright</div><div class="card-body"><ul><li>Ownership of AI-generated works is unclear — who owns content made by AI?</li><li>Training data might use copyrighted material without permission (has led to lawsuits)</li></ul></div></div>
+  <div class="card"><div class="card-title">Misinformation</div><div class="card-body"><ul><li><strong>Deepfakes:</strong> AI-generated realistic fake media of situations or events that never occurred</li><li><strong>Hallucinations:</strong> AI presenting falsehoods as facts</li><li><strong>Fix:</strong> laws (e.g. POFMA), media literacy</li></ul></div></div>
+  <div class="card"><div class="card-title">Safety</div><div class="card-body"><ul><li>When AI is used in critical systems (cars, planes), accidents might happen</li><li>Accountability is unclear — who is responsible: the company, manufacturer, or developer?</li></ul></div></div>
+  <div class="card"><div class="card-title">Job Market</div><div class="card-body"><ul><li>Repetitive tasks can be automated, displacing workers</li><li>Creative jobs might also be automated by generative AI</li><li><strong>Fix:</strong> developing empathy, uniquely human skills, and STEM-based roles</li></ul></div></div>
+</div>
+<div class="section" id="p14b">
+  <div class="page-title">Machine Learning</div>
+  <div class="page-sub">Chapter 14 · Sections 14.1.2–14.1.3</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Machine Learning (ML)</div><div class="kt-def">A type of AI where systems learn patterns from data. Involves a training phase where a model (mathematical representation of patterns) is trained with training data.</div></div>
+    <div class="kt"><div class="kt-name">Training data</div><div class="kt-def">A collection of labelled examples used to train a machine learning model.</div></div>
+    <div class="kt"><div class="kt-name">Inference</div><div class="kt-def">Applying a trained ML model on new data to make predictions or decisions.</div></div>
+    <div class="kt"><div class="kt-name">Data point</div><div class="kt-def">A unit of information representing an instance (e.g. a song).</div></div>
+    <div class="kt"><div class="kt-name">Feature</div><div class="kt-def">A measurable property or characteristic of a data point (e.g. song length, tempo).</div></div>
+    <div class="kt"><div class="kt-name">Label</div><div class="kt-def">The target output of each data point (e.g. song genre).</div></div>
+    <div class="kt"><div class="kt-name">k-Nearest Neighbours (k-NN)</div><div class="kt-def">A supervised learning classification algorithm. Assigns a label to a new data point based on the closest labelled neighbour. Uses Euclidean distance formula: √((x₂−x₁)² + (y₂−y₁)²).</div></div>
+    <div class="kt"><div class="kt-name">Neural network</div><div class="kt-def">A machine learning model inspired by the human brain, consisting of layers of artificial "neurons" with adjustable "weights". Deep learning uses multiple layers.</div></div>
+  </div>
+  <div class="sec-label">Three Types of Machine Learning</div>
+  <div class="card"><table>
+    <tr><th>Type</th><th>How it works</th><th>Output</th><th>Example</th></tr>
+    <tr><td><strong>Supervised</strong></td><td>Learns from labelled datasets; decodes relationship between input features and known output targets</td><td>Classification (discrete) or Regression (continuous)</td><td>Medical diagnosis</td></tr>
+    <tr><td><strong>Unsupervised</strong></td><td>Uses unlabelled data; analyses relationships and uncovers hidden patterns to create new labels</td><td>Clusters or Dimensionality reduction</td><td>Customer grouping</td></tr>
+    <tr><td><strong>Reinforcement</strong></td><td>Develops prediction model through random trial and error using feedback from previous iterations</td><td>Optimal action for maximum reward</td><td>Self-driving cars (Tesla)</td></tr>
+  </table></div>
+  <div class="sec-label">Training, Validation &amp; Test Datasets</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-blue">Training set (~70–80%)</span> Used to train the model and find the best parameters.<br><br>
+    <span class="tag t-amber">Validation set (~10–15%)</span> Used to tune and select the best model after training.<br><br>
+    <span class="tag t-green">Test set (~10–15%)</span> Final unbiased evaluation on data the model has never seen. Simulates real-world performance.<br><br>
+    Common splits: 70-15-15 or 80-10-10.<br>
+    <strong>Cross-validation:</strong> For smaller datasets — data split into k folds, each taking turns as the validation set while training on the remaining k-1 folds.
+  </div></div>
+</div>
+<div class="section" id="p14c">
+  <div class="page-title">Blockchain &amp; Quantum Computing</div>
+  <div class="page-sub">Chapter 14 · Sections 14.2+</div>
+  <div class="sec-label">Blockchain Key Terms</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Blockchain</div><div class="kt-def">A decentralised record where each time a record is added, it cannot be changed or removed. Used to securely track financial transactions without a central authority.</div></div>
+    <div class="kt"><div class="kt-name">Block</div><div class="kt-def">A group of records linked chronologically. Each block contains a calculated hash mathematically related to its content, timestamp, and the previous block's hash.</div></div>
+    <div class="kt"><div class="kt-name">Hash</div><div class="kt-def">A value mathematically related to a block's content. Any alteration to the block breaks this relationship and detects tampering.</div></div>
+    <div class="kt"><div class="kt-name">Cryptocurrency</div><div class="kt-def">A virtual currency secured using cryptography and operating on a blockchain (e.g. Bitcoin).</div></div>
+  </div>
+  <div class="sec-label">Four Properties of Blockchain</div>
+  <div class="card"><div class="card-body">
+    <span class="tag t-blue">Decentralisation</span> Stored and validated by multiple computers without a central authority.<br><br>
+    <span class="tag t-blue">Transparency</span> Records are visible to anyone with access (publicly viewable in public blockchains).<br><br>
+    <span class="tag t-blue">Security</span> Additions verified by network consensus (e.g. "proof of work" puzzles). Records are digitally signed to prevent forgery.<br><br>
+    <span class="tag t-blue">Immutability</span> Once added, a block cannot be changed or deleted. Ensured by hash functions linking blocks.
+  </div></div>
+  <div class="sec-label">Quantum Computing</div>
+  <div class="kt-grid">
+    <div class="kt"><div class="kt-name">Quantum computing</div><div class="kt-def">Solves certain problems (factoring large numbers, searching databases) much faster than classical computers. Currently primarily experimental — limited qubits, susceptible to errors.</div></div>
+    <div class="kt"><div class="kt-name">Security implications</div><div class="kt-def">Ability to factor large numbers quickly threatens current encryption methods. Future: development of quantum-resistant encryption techniques.</div></div>
+  </div>
+</div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+var currentChapter = null;
+var scrollObserver = null;
+
+function showCh(header, chId) {
+  var group = header.closest('.ch-group');
+  // toggle closed if clicking same open chapter
+  if (group.classList.contains('open') && currentChapter === chId) {
+    group.classList.remove('open');
+    return;
+  }
+  // close all, open this
+  document.querySelectorAll('.ch-group').forEach(function(g) { g.classList.remove('open'); });
+  group.classList.add('open');
+  // hide all chapters, show this one
+  document.querySelectorAll('.chapter').forEach(function(c) { c.classList.remove('active'); });
+  var ch = document.getElementById(chId);
+  if (ch) {
+    ch.classList.add('active');
+    currentChapter = chId;
+    document.querySelector('.main').scrollTop = 0;
+  }
+  // update dot colours
+  document.querySelectorAll('.ch-dot-toggle').forEach(function(d) { d.style.background = ''; });
+  var dot = header.querySelector('.ch-dot-toggle');
+  if (dot) dot.style.background = 'var(--purple)';
+  setupObserver();
+}
+
+function setupObserver() {
+  if (scrollObserver) scrollObserver.disconnect();
+  var navLinks = document.querySelectorAll('.nav-item');
+  scrollObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        navLinks.forEach(function(n) { n.classList.remove('active'); });
+        var active = document.querySelector('.nav-item[href="#' + id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { root: document.querySelector('.main'), rootMargin: '-5% 0px -60% 0px', threshold: 0 });
+  var activeCh = document.querySelector('.chapter.active');
+  if (activeCh) {
+    activeCh.querySelectorAll('.section').forEach(function(s) { scrollObserver.observe(s); });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // nav-item clicks: scroll to section within chapter
+  document.querySelectorAll('.nav-item').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      var id = this.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      // make sure the right chapter is visible
+      var ch = target.closest('.chapter');
+      if (ch && !ch.classList.contains('active')) {
+        document.querySelectorAll('.chapter').forEach(function(c) { c.classList.remove('active'); });
+        ch.classList.add('active');
+        currentChapter = ch.id;
+        setupObserver();
+      }
+      document.querySelector('.main').scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+    });
+  });
+  // load first chapter by default
+  var firstHeader = document.querySelector('.ch-header');
+  if (firstHeader) showCh(firstHeader, 'ch01');
+});
+</script>
+</body>
+</html>
